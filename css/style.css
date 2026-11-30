@@ -176,8 +176,7 @@ button {
 }
 .site-header nav { order: 3; width: 100%; }
 .site-mark {
-  font-weight: 750;
-  letter-spacing: -0.02em;
+  font-weight: 600;
   text-decoration: none;
   /* 44px minimum touch target */
   min-height: 44px;
@@ -413,19 +412,12 @@ main,
 .copy-status { color: var(--ink-muted); }
 
 /* ---------- Footer ---------- */
-.site-footer {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: var(--space-sm) var(--space-lg);
-  padding-top: var(--space-lg);
-  padding-bottom: var(--space-2xl);
-  color: var(--ink-muted);
-}
+/* One quiet line under a single rule */
 .site-footer p {
   border-top: 1px solid var(--rule);
-  padding-top: var(--space-md);
-  flex: 1 1 20rem;
+  padding: var(--space-md) 0 var(--space-2xl);
+  font-size: 0.9375rem;
+  color: var(--ink-muted);
 }
 
 /* ==========================================================================

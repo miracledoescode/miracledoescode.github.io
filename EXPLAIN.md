@@ -5,7 +5,7 @@ A plain-English walkthrough, so I can explain any line of it.
 ## The files
 
 **`index.html`** holds all the content. It's one page, built from semantic tags:
-- `<header>` has the "MM" mark (links back to the top), a `<nav>` with in-page links to each section, and the theme button.
+- `<header>` has my name as a plain text link back to the top, a `<nav>` with in-page links to each section, and the theme button.
 - `<main id="main">` holds five `<section>`s: intro, selected work, how I work, stack, contact. Each section has `aria-labelledby` pointing at its heading, so screen readers announce "Selected work, region".
 - Each project is an `<article>`, because each one makes sense on its own. Inside it, a `<ul>` holds the metadata (number, language, stack) and a `<div>` holds the heading and text.
 - The stack uses a `<dl>` (description list): `<dt>` is the group ("Languages") and `<dd>` is the list of tools.

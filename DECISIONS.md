@@ -63,3 +63,7 @@ Every call I made on my own while building this, one line each: decision, then w
 - Reviewed every shipped file by hand: gstack `/review` diffs a feature branch against its base and exits on `main` ("nothing to review"), and this repo only has `main`.
 - Fixed a stray rule above the first entry while filtering: `:first-child` counted hidden entries, so it's now a sibling selector over visible entries only.
 - Gave `<main>` `tabindex="-1"`, so the skip link really moves keyboard focus (checked: the next Tab lands on the first intro link).
+
+## After your feedback
+- Header shows "Miracle Mathew" in plain text (weight 600) instead of a bold "MM" monogram: the monogram looked like a placeholder logo and added nothing the name doesn't.
+- Footer is one line in your wording, "Built in plain HTML, CSS and vanilla JS. © 2026", in the body face under a single rule: my extra "No framework, no build step." and the mono two-rule block read like a terminal printout.

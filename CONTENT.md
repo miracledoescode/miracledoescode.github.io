@@ -66,4 +66,4 @@ The fastest way to reach me is a DM on X or LinkedIn. My code is on GitHub.
 - X: https://x.com/miraclesayscode
 
 ## Footer
-Built in plain HTML, CSS and vanilla JavaScript. No framework, no build step. © 2026 Miracle Mathew.
+Built in plain HTML, CSS and vanilla JS. © 2026
