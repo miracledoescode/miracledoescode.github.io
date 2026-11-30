@@ -27,7 +27,7 @@ A plain-English walkthrough, so I can explain any line of it.
 
 **`favicon.svg`** is the tab icon. SVG stays sharp at any size.
 
-`DESIGN.md`, `CONTENT.md`, `DECISIONS.md` and this file are documentation. The browser never loads them.
+`DESIGN.md`, `CONTENT.md` and this file are documentation. The browser never loads them.
 
 ## Layout and responsiveness
 

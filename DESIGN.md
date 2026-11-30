@@ -67,7 +67,7 @@ components:
 **Creative North Star:** A page from an engineer's working notebook, typeset with care. It looks like someone keeps a log of what they shipped. It does not look like a template sold on a marketplace.
 **Product context:** A personal portfolio for a 200-level software engineering student who is heading toward forward deployed engineering. Readers are recruiters, founders and a lecturer grading it for SEN 181. It is one static page.
 **Mode per surface:** Read (the whole page). It is a document, not an app.
-**Reference sites:** None opened. Research was skipped on purpose (see DECISIONS.md); the brief already fixed the direction.
+**Reference sites:** None opened. Research was skipped on purpose (by choice); the brief already fixed the direction.
 **Key characteristics:**
 - Large, left-aligned name and a plain one-line claim. No greeting, no emoji.
 - Work set as a numbered index, like a changelog: a mono metadata column on the left, the write-up on the right, separated by hairline rules. No cards.

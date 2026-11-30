@@ -31,4 +31,3 @@ python -m http.server 8000
 | `DESIGN.md` | Design system: palette, type, spacing, rules |
 | `CONTENT.md` | Source copy for every section |
 | `EXPLAIN.md` | Walkthrough of the code and likely questions |
-| `DECISIONS.md` | Every call made while building it |

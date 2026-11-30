@@ -18,7 +18,7 @@ Links: GitHub `miracledoescode` · LinkedIn `in/miraclesayscode` · X `@miracles
 - Meta: Go · Python · PostgreSQL · pgvector · Redis · Docker. Status: ingestion live, matching in progress.
 - Link: https://github.com/miracledoescode/corridor
 - Copy: Google Flights for prediction markets. The same real-world question trades at different odds on Polymarket and Kalshi, and nothing lines them up side by side. I built the data layer in Go: one supervised goroutine per venue (one venue failing never takes down the other), quotes written only when the price changes, and a Python matcher that pairs equivalent markets and demotes anything it isn't sure about instead of guessing.
-- Fact from README (July 2026): 10,500+ markets ingested, ~4s lag. Not used on the page (see DECISIONS.md).
+- Fact from README (July 2026): 10,500+ markets ingested, ~4s lag. Not used on the page.
 
 ### 02 loopz
 - Meta: TypeScript · React Native (Expo) · Firebase · Cloudflare Workers · Gemini
