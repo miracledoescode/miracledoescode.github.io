@@ -20,8 +20,8 @@
   <meta name="theme-color" content="#F2EEE4" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#171613" media="(prefers-color-scheme: dark)">
 
-  <!-- Preload the main font so text doesn't jump when it arrives -->
-  <link rel="preload" href="fonts/bricolage-grotesque-var.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- No font preload: a preload needs `crossorigin`, which Chrome blocks when the
+       file is opened by double-click (file://). @font-face alone loads it fine. -->
   <link rel="stylesheet" href="css/style.css">
 
   <!-- Runs before the page paints, so a saved dark theme doesn't flash light first.

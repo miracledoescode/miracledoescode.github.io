@@ -158,23 +158,24 @@ button {
 }
 
 /* ---------- Header ---------- */
+/* Mobile: two rows. Row 1 is the mark and the theme toggle, row 2 the nav.
+   Not sticky here: a two-row bar would eat too much of a small screen. */
 .site-header {
-  position: sticky;
-  top: 0;
-  z-index: 5;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-sm) var(--space-lg);
-  max-width: var(--page-max);
-  margin: 0 auto;
-  padding: var(--space-md) var(--gutter);
+  justify-content: space-between;
+  gap: 0 var(--space-lg);
+  /* Full-width bar so the bottom rule runs edge to edge; the padding lines
+     the contents up with the centred page column below. */
+  padding: var(--space-sm) max(var(--gutter), (100% - var(--page-max)) / 2 + var(--gutter));
   background: var(--paper);
   border-bottom: 1px solid var(--rule);
 }
+.site-header nav { order: 3; width: 100%; }
 .site-mark {
-  font-family: var(--font-mono);
-  font-weight: 400;
+  font-weight: 750;
+  letter-spacing: -0.02em;
   text-decoration: none;
   /* 44px minimum touch target */
   min-height: 44px;
@@ -197,7 +198,6 @@ button {
 .nav-list a:focus-visible { text-decoration-color: var(--accent); }
 
 .theme-toggle {
-  margin-left: auto;
   min-height: 44px;
   padding: 0 var(--space-md);
   background: none;
@@ -428,6 +428,15 @@ main,
 @media (min-width: 47.5em) {
   :root { --gutter: var(--space-xl); }
 
+  /* One row, and sticky now that there's room for it */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    padding-block: var(--space-md);
+  }
+  .site-header nav { order: 0; width: auto; margin-right: auto; }
+
   .intro { padding: var(--space-3xl) 0 var(--space-2xl); }
 
   .entry {
@@ -454,7 +463,7 @@ main,
 @media (min-width: 68.75em) {
   .section {
     display: grid;
-    grid-template-columns: 14rem 1fr;
+    grid-template-columns: 16rem 1fr;
     gap: var(--space-xl);
     padding: var(--space-3xl) 0;
   }
@@ -467,7 +476,7 @@ main,
   }
   .intro {
     display: grid;
-    grid-template-columns: 14rem 1fr;
+    grid-template-columns: 16rem 1fr;
     column-gap: var(--space-xl);
   }
   .intro h1 { grid-column: 1 / -1; } /* the name breaks out of the grid on purpose */
