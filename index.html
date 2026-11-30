@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Miracle Mathew · software engineer</title>
+  <meta name="description" content="Miracle Mathew is a software engineering student who builds for real problems, mostly in Python, Go and TypeScript, and is working toward forward deployed engineering.">
+  <meta name="author" content="Miracle Mathew">
+  <link rel="canonical" href="https://miracledoescode.github.io/">
+
+  <!-- Open Graph: what shows up when the link is shared on WhatsApp, X or LinkedIn -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://miracledoescode.github.io/">
+  <meta property="og:title" content="Miracle Mathew · software engineer">
+  <meta property="og:description" content="Student engineer who builds for real problems. Backend and systems, mostly Python, Go and TypeScript. Heading toward forward deployed engineering.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:site" content="@miraclesayscode">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#F2EEE4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#171613" media="(prefers-color-scheme: dark)">
+
+  <!-- Preload the main font so text doesn't jump when it arrives -->
+  <link rel="preload" href="fonts/bricolage-grotesque-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Runs before the page paints, so a saved dark theme doesn't flash light first.
+       Wrapped in try because localStorage can throw in private mode. -->
+  <script>
+    try {
+      var saved = localStorage.getItem('theme');
+      if (saved === 'dark' || saved === 'light') document.documentElement.dataset.theme = saved;
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <a class="site-mark" href="#top" aria-label="Miracle Mathew, back to top">MM</a>
+    <nav aria-label="Sections">
+      <ul class="nav-list">
+        <li><a href="#work">Work</a></li>
+        <li><a href="#how">How I work</a></li>
+        <li><a href="#stack">Stack</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <!-- Hidden until JS runs: without JS the button would do nothing, so it isn't shown -->
+    <button class="theme-toggle mono" type="button" hidden>Dark</button>
+  </header>
+
+  <main id="main">
+    <section class="intro" id="top" aria-labelledby="name">
+      <h1 id="name">Miracle Mathew</h1>
+      <p class="lede">I build software for real problems, and I'm working toward forward deployed engineering: go into a business, find what's actually broken, and ship the fix.</p>
+      <p class="bio">I'm a software engineering student at Veritas University, 200 level, graduating 2028. I write mostly Python, plus Go and TypeScript, and I'm happiest on the backend and systems side. I build tools for problems I actually have, and I orchestrate AI agents to build them instead of hand-typing every line.</p>
+      <ul class="intro-links mono">
+        <li><a href="https://github.com/miracledoescode">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/miraclesayscode">LinkedIn</a></li>
+        <li><a href="https://x.com/miraclesayscode">X</a></li>
+      </ul>
+    </section>
+
+    <section class="section" id="work" aria-labelledby="work-title">
+      <h2 id="work-title">Selected work</h2>
+      <div class="section-body">
+        <!-- Filter buttons. aria-pressed tells screen readers which one is on.
+             The list below is fully readable without JS; the filter is an extra. -->
+        <div class="filters" role="group" aria-label="Filter work by language" hidden>
+          <button type="button" class="filter mono" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="filter mono" data-filter="go" aria-pressed="false">Go</button>
+          <button type="button" class="filter mono" data-filter="python" aria-pressed="false">Python</button>
+          <button type="button" class="filter mono" data-filter="typescript" aria-pressed="false">TypeScript</button>
+          <button type="button" class="filter mono" data-filter="javascript" aria-pressed="false">JavaScript</button>
+          <button type="button" class="filter mono" data-filter="case" aria-pressed="false">Case studies</button>
+        </div>
+        <p class="filter-status visually-hidden" aria-live="polite"></p>
+
+        <div class="entries">
+          <article class="entry" data-lang="go">
+            <ul class="entry-meta mono">
+              <li class="entry-num">01</li>
+              <li>Go, Python</li>
+              <li>PostgreSQL, pgvector, Redis, Docker</li>
+              <li>Ingestion live, matching in progress</li>
+            </ul>
+            <div class="entry-body">
+              <h3>corridor</h3>
+              <p class="entry-tagline">Google Flights for prediction markets.</p>
+              <p>The same real-world question trades at different odds on Polymarket and Kalshi, and nothing lines them up side by side. I built the data layer in Go: one supervised goroutine per venue so one failing never takes down the other, quotes stored only when the price changes, and a Python matcher that pairs equivalent markets and demotes anything it isn't sure about instead of guessing.</p>
+              <p class="entry-links mono"><a href="https://github.com/miracledoescode/corridor">Code on GitHub</a></p>
+            </div>
+          </article>
+
+          <article class="entry" data-lang="typescript">
+            <ul class="entry-meta mono">
+              <li class="entry-num">02</li>
+              <li>TypeScript</li>
+              <li>React Native (Expo), Firebase, Cloudflare Workers, Gemini</li>
+            </ul>
+            <div class="entry-body">
+              <h3>loopz</h3>
+              <p class="entry-tagline">An AI focus coach for when everything feels urgent.</p>
+              <p>You brain-dump everything on your mind, and Gemini hands back one ranked next action, split into three to five tiny steps, with a timer so you can start in one tap. I cut calendars, history and notifications from v1 so the core loop works first.</p>
+              <p class="entry-links mono"><a href="https://github.com/miracledoescode/loopz">Code on GitHub</a></p>
+            </div>
+          </article>
+
+          <article class="entry" data-lang="python">
+            <ul class="entry-meta mono">
+              <li class="entry-num">03</li>
+              <li>Python</li>
+              <li>FastAPI, Next.js, Supabase, MetaApi</li>
+            </ul>
+            <div class="entry-body">
+              <h3>clavis</h3>
+              <p class="entry-tagline">Trading agents for people who don't write code.</p>
+              <p>A no-code workspace where retail traders design, backtest and deploy AI trading agents on MetaTrader 5 through MetaApi. The agent only runs logic the trader wrote; it never makes up a trade on its own. The FastAPI engine and the Next.js frontend share one strategy contract, and every table in Postgres has row-level security from day one.</p>
+              <p class="entry-links mono"><a href="https://github.com/miracledoescode/clavis">Code on GitHub</a> <a href="https://clavis-taupe.vercel.app">Live demo</a></p>
+            </div>
+          </article>
+
+          <article class="entry" data-lang="typescript">
+            <ul class="entry-meta mono">
+              <li class="entry-num">04</li>
+              <li>TypeScript</li>
+              <li>Next.js, Chrome extension, Firebase, Groq</li>
+            </ul>
+            <div class="entry-body">
+              <h3>fairvalue</h3>
+              <p class="entry-tagline">Catches scope creep in a freelancer's inbox.</p>
+              <p>Freelancers say yes to "one small thing" until they're working for free. FairValue sits in Gmail as a Chrome extension, checks each client request against the original scope of work, prices the out-of-scope part at your rate, and drafts a change order you can send.</p>
+              <p class="entry-links mono"><a href="https://github.com/miracledoescode/fairvalue">Code on GitHub</a></p>
+            </div>
+          </article>
+
+          <article class="entry" data-lang="javascript">
+            <ul class="entry-meta mono">
+              <li class="entry-num">05</li>
+              <li>JavaScript</li>
+              <li>Node.js, zero dependencies</li>
+            </ul>
+            <div class="entry-body">
+              <h3>chat</h3>
+              <p class="entry-tagline">A test bench for OpenAI-compatible APIs.</p>
+              <p>I wanted to try models without installing an SDK or a desktop client. This is a minimal chat UI on plain Node with no dependencies. Point it at DeepSeek, OpenAI, Ollama or any compatible endpoint, and your settings stay in localStorage.</p>
+              <p class="entry-links mono"><a href="https://github.com/miracledoescode/chat">Code on GitHub</a></p>
+            </div>
+          </article>
+
+          <article class="entry" data-lang="case">
+            <ul class="entry-meta mono">
+              <li class="entry-num">06</li>
+              <li>Case study</li>
+              <li>Aug to Sep 2026</li>
+              <li>Client work, code not public</li>
+            </ul>
+            <div class="entry-body">
+              <h3>e-Barcs: digital onboarding and KYC</h3>
+              <p class="entry-tagline">Replacing paper account opening at a microfinance bank.</p>
+              <p>e-Barcs is a microfinance bank with no in-house tech team, and I was its only software engineer. Account opening ran on paper, both in branch and in the field. I built a digital onboarding and KYC workflow to replace it, wrote internal tools and scripts for the staff, and advised the bank on its tech vendors.</p>
+            </div>
+          </article>
+
+          <article class="entry" data-lang="case">
+            <ul class="entry-meta mono">
+              <li class="entry-num">07</li>
+              <li>Case study</li>
+              <li>In progress, private repo</li>
+            </ul>
+            <div class="entry-body">
+              <h3>Latch</h3>
+              <p class="entry-tagline">A bookkeeping agent, built for me first.</p>
+              <p>Latch is my personal bookkeeping agent. I'm building it for my own books first, because it's a problem I actually have. The code is private for now.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="how" aria-labelledby="how-title">
+      <h2 id="how-title">How I work</h2>
+      <ol class="section-body principles">
+        <li>I build for problems I actually have, so I'm the first user who complains.</li>
+        <li>I orchestrate AI agents and review what they write, instead of hand-typing every line.</li>
+        <li>I start with the unglamorous parts: data, failure modes, what happens when a dependency goes down.</li>
+        <li>I'd rather ship one loop that works than five features that half work.</li>
+      </ol>
+    </section>
+
+    <section class="section" id="stack" aria-labelledby="stack-title">
+      <h2 id="stack-title">Stack</h2>
+      <!-- A description list fits here: a term (the group) and its details (the tools) -->
+      <dl class="section-body stack">
+        <div><dt class="mono">Languages</dt><dd>Python, Go, TypeScript, JavaScript, SQL</dd></div>
+        <div><dt class="mono">Backend</dt><dd>FastAPI, PostgreSQL, Supabase, Firebase, Redis, Cloudflare Workers</dd></div>
+        <div><dt class="mono">Tools</dt><dd>Git, Docker, Claude Code, Next.js, React Native (Expo)</dd></div>
+      </dl>
+    </section>
+
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Contact</h2>
+      <div class="section-body">
+        <p class="contact-note">The fastest way to reach me is a DM on X or LinkedIn. My code is on GitHub.</p>
+        <ul class="contact-list">
+          <li><span class="mono">GitHub</span> <a href="https://github.com/miracledoescode">miracledoescode</a></li>
+          <li><span class="mono">LinkedIn</span> <a href="https://www.linkedin.com/in/miraclesayscode">in/miraclesayscode</a></li>
+          <li><span class="mono">X</span> <a href="https://x.com/miraclesayscode">@miraclesayscode</a></li>
+        </ul>
+        <p class="copy-row">
+          <button class="copy-link mono" type="button" data-url="https://miracledoescode.github.io/" hidden>Copy link to this page</button>
+          <span class="copy-status mono" aria-live="polite"></span>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer mono">
+    <p>Built in plain HTML, CSS and vanilla JavaScript. No framework, no build step.</p>
+    <p>&copy; 2026 Miracle Mathew</p>
+  </footer>
+
+  <!-- defer: download in parallel, run after the HTML is parsed -->
+  <script src="js/main.js" defer></script>
+</body>
+</html>

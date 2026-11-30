@@ -1,0 +1,481 @@
+/* ==========================================================================
+   Miracle Mathew portfolio
+   One stylesheet. Mobile first: base styles are for small screens, and
+   min-width media queries add layout as the screen gets wider.
+   Tokens (colours, spacing, type) live in custom properties at the top so
+   the whole look can be changed in one place. See DESIGN.md.
+   ========================================================================== */
+
+/* ---------- Fonts (self-hosted, both OFL licensed) ---------- */
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("../fonts/bricolage-grotesque-var.woff2") format("woff2");
+  font-weight: 200 800; /* variable font: one file covers every weight */
+  font-display: swap;   /* show fallback text right away, swap when loaded */
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("../fonts/jetbrains-mono-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+/* ---------- Tokens ---------- */
+:root {
+  /* Colour: light "paper" theme is the default */
+  --paper: #F2EEE4;
+  --ink: #1B1A17;
+  --ink-muted: #5E584D;   /* 6.1:1 on paper, passes WCAG AA */
+  --rule: #CFC8B8;        /* decorative lines only, never text */
+  --accent: #B83A00;      /* signal orange, 5.0:1 on paper */
+
+  /* Type */
+  --font-sans: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  --step-mono: 0.8125rem;
+  --step-body: 1.0625rem;
+  --step-lede: clamp(1.25rem, 0.9rem + 1.2vw, 1.625rem);
+  --step-h3: 1.5rem;
+  --step-h2: clamp(1.5rem, 1rem + 2vw, 2.25rem);
+  --step-display: clamp(2.75rem, 1rem + 7vw, 6rem);
+
+  /* Spacing scale */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 7rem;
+
+  --measure: 62ch;      /* comfortable line length for reading */
+  --page-max: 72rem;
+  --gutter: var(--space-lg);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  color-scheme: light;
+}
+
+/* Dark theme. Two ways in:
+   1. the visitor's OS prefers dark and they haven't picked a theme, or
+   2. they pressed the toggle (data-theme="dark" on <html>). */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #171613;
+    --ink: #ECE7DB;
+    --ink-muted: #A39C8E;
+    --rule: #3A3731;
+    --accent: #FF7A33;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #171613;
+  --ink: #ECE7DB;
+  --ink-muted: #A39C8E;
+  --rule: #3A3731;
+  --accent: #FF7A33;
+  color-scheme: dark;
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--space-2xl); /* in-page links don't land under the sticky header */
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: var(--step-body);
+  line-height: 1.6;
+  font-optical-sizing: auto;
+}
+
+h1, h2, h3 {
+  margin: 0;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+p { margin: 0; text-wrap: pretty; }
+ul, ol, dl, dd { margin: 0; padding: 0; }
+ul { list-style: none; }
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: var(--step-mono);
+  letter-spacing: 0;
+}
+
+/* Links: ink text with an orange underline, so they look clickable without hover */
+a {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+a:hover { text-decoration-thickness: 2px; }
+
+/* One visible focus style for every interactive element (keyboard users) */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Hidden from sight but still read by screen readers */
+.visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Skip link: first thing a keyboard user tabs to, invisible until focused */
+.skip-link {
+  position: absolute;
+  left: var(--space-md);
+  top: -4rem;
+  z-index: 10;
+  padding: var(--space-sm) var(--space-md);
+  background: var(--ink);
+  color: var(--paper);
+}
+.skip-link:focus { top: var(--space-md); }
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+/* ---------- Header ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm) var(--space-lg);
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: var(--space-md) var(--gutter);
+  background: var(--paper);
+  border-bottom: 1px solid var(--rule);
+}
+.site-mark {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  text-decoration: none;
+  /* 44px minimum touch target */
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.nav-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-md);
+}
+.nav-list a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 0.9375rem;
+  text-decoration-color: transparent; /* quiet nav; underline shows on hover/focus */
+}
+.nav-list a:hover,
+.nav-list a:focus-visible { text-decoration-color: var(--accent); }
+
+.theme-toggle {
+  margin-left: auto;
+  min-height: 44px;
+  padding: 0 var(--space-md);
+  background: none;
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+}
+
+/* ---------- Page frame ---------- */
+main,
+.site-footer {
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+/* ---------- Intro ---------- */
+.intro {
+  padding: var(--space-2xl) 0 var(--space-2xl);
+}
+.intro h1 {
+  font-size: var(--step-display);
+  font-weight: 750;
+  letter-spacing: -0.035em;
+  line-height: 0.95;
+  margin-bottom: var(--space-xl);
+}
+.lede {
+  max-width: 30ch;
+  font-size: var(--step-lede);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  margin-bottom: var(--space-lg);
+}
+.bio {
+  max-width: var(--measure);
+  color: var(--ink-muted);
+  margin-bottom: var(--space-lg);
+}
+.intro-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm) var(--space-lg);
+}
+.intro-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+/* ---------- Sections ---------- */
+.section {
+  padding: var(--space-2xl) 0;
+  border-top: 1px solid var(--ink); /* heavy rule opens each section, like a notebook divider */
+}
+.section h2 {
+  font-size: var(--step-h2);
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  margin-bottom: var(--space-xl);
+}
+
+/* ---------- Filters ---------- */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-xl);
+}
+.filter {
+  min-height: 44px;
+  padding: 0 var(--space-md);
+  background: none;
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+}
+.filter[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+.filter:hover { border-color: var(--accent); }
+
+/* ---------- Work entries (the index) ---------- */
+.entry {
+  display: grid;
+  gap: var(--space-md);
+  padding: var(--space-xl) 0;
+  border-top: 1px solid var(--rule);
+}
+.entry:first-child { border-top: 0; padding-top: 0; }
+.entry[hidden] { display: none; }
+
+/* The one animation on the page: entries fade in after a filter change,
+   so you can see what the filter did. */
+.entry.is-entering { animation: entry-in 180ms var(--ease-out); }
+@keyframes entry-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.entry-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-md);
+  color: var(--ink-muted);
+  line-height: 1.5;
+}
+.entry-num { color: var(--accent); }
+
+.entry-body h3 {
+  font-size: var(--step-h3);
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  margin-bottom: var(--space-xs);
+}
+.entry-tagline {
+  font-weight: 500;
+  margin-bottom: var(--space-md);
+}
+.entry-body p:not(.entry-tagline):not(.entry-links) {
+  max-width: var(--measure);
+  color: var(--ink-muted);
+}
+.entry-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-lg);
+  margin-top: var(--space-sm);
+}
+.entry-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+/* ---------- How I work ---------- */
+.principles {
+  list-style: none;
+  counter-reset: principle;
+  max-width: var(--measure);
+}
+.principles li {
+  counter-increment: principle;
+  display: grid;
+  grid-template-columns: 2.5rem 1fr;
+  padding: var(--space-md) 0;
+  border-top: 1px solid var(--rule);
+  font-size: 1.1875rem;
+  line-height: 1.45;
+}
+.principles li:first-child { border-top: 0; padding-top: 0; }
+.principles li::before {
+  content: counter(principle, decimal-leading-zero);
+  font-family: var(--font-mono);
+  font-size: var(--step-mono);
+  color: var(--accent);
+  padding-top: 0.3em;
+}
+
+/* ---------- Stack ---------- */
+.stack > div {
+  display: grid;
+  gap: var(--space-xs);
+  padding: var(--space-md) 0;
+  border-top: 1px solid var(--rule);
+}
+.stack > div:first-child { border-top: 0; padding-top: 0; }
+.stack dt { color: var(--ink-muted); }
+.stack dd { font-size: 1.1875rem; }
+
+/* ---------- Contact ---------- */
+.contact-note {
+  max-width: var(--measure);
+  margin-bottom: var(--space-lg);
+}
+.contact-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--space-md);
+  font-size: var(--step-lede);
+  font-weight: 500;
+}
+.contact-list .mono {
+  min-width: 6rem;
+  color: var(--ink-muted);
+}
+.contact-list a {
+  display: inline-block;
+  padding: var(--space-xs) 0;
+  overflow-wrap: anywhere; /* long handles wrap instead of overflowing at 360px */
+}
+.copy-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-md);
+  margin-top: var(--space-xl);
+}
+.copy-link {
+  min-height: 44px;
+  padding: 0 var(--space-md);
+  background: none;
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+}
+.copy-status { color: var(--ink-muted); }
+
+/* ---------- Footer ---------- */
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-sm) var(--space-lg);
+  padding-top: var(--space-lg);
+  padding-bottom: var(--space-2xl);
+  color: var(--ink-muted);
+}
+.site-footer p {
+  border-top: 1px solid var(--rule);
+  padding-top: var(--space-md);
+  flex: 1 1 20rem;
+}
+
+/* ==========================================================================
+   Tablet and up (760px): entries become two columns, mono meta on the left
+   ========================================================================== */
+@media (min-width: 47.5em) {
+  :root { --gutter: var(--space-xl); }
+
+  .intro { padding: var(--space-3xl) 0 var(--space-2xl); }
+
+  .entry {
+    grid-template-columns: 11rem 1fr;
+    gap: var(--space-xl);
+  }
+  .entry-meta {
+    flex-direction: column;
+    gap: var(--space-xs);
+  }
+  .entry-num { font-size: 1rem; }
+
+  .stack > div {
+    grid-template-columns: 11rem 1fr;
+    gap: var(--space-xl);
+    align-items: baseline;
+  }
+}
+
+/* ==========================================================================
+   Desktop (1100px): asymmetric page. Section titles sit in a narrow left
+   column and content starts further right; the name stays full width.
+   ========================================================================== */
+@media (min-width: 68.75em) {
+  .section {
+    display: grid;
+    grid-template-columns: 14rem 1fr;
+    gap: var(--space-xl);
+    padding: var(--space-3xl) 0;
+  }
+  .section h2 {
+    margin-bottom: 0;
+    /* keep the section title visible while you read a long section */
+    position: sticky;
+    top: 6rem;
+    align-self: start;
+  }
+  .intro {
+    display: grid;
+    grid-template-columns: 14rem 1fr;
+    column-gap: var(--space-xl);
+  }
+  .intro h1 { grid-column: 1 / -1; } /* the name breaks out of the grid on purpose */
+  .intro > :not(h1) { grid-column: 2; }
+}
+
+/* ---------- Respect reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .entry.is-entering { animation: none; }
+}
