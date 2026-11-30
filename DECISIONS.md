@@ -58,3 +58,8 @@ Every call I made on my own while building this, one line each: decision, then w
 ## Docs
 - `WHATSAPP.txt` is git-ignored: it's a private message to my lecturer, not something for the public repo.
 - `EXPLAIN.md`, `DECISIONS.md`, `DESIGN.md` and `CONTENT.md` are committed: they help a grader see the process, and the browser never loads them.
+
+## Final review
+- Reviewed every shipped file by hand: gstack `/review` diffs a feature branch against its base and exits on `main` ("nothing to review"), and this repo only has `main`.
+- Fixed a stray rule above the first entry while filtering: `:first-child` counted hidden entries, so it's now a sibling selector over visible entries only.
+- Gave `<main>` `tabindex="-1"`, so the skip link really moves keyboard focus (checked: the next Tab lands on the first intro link).

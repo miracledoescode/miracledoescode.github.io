@@ -150,6 +150,8 @@ a:hover { text-decoration-thickness: 2px; }
   color: var(--paper);
 }
 .skip-link:focus { top: var(--space-md); }
+/* <main> only receives focus from the skip link; an outline round the whole page helps no one */
+main:focus { outline: none; }
 
 button {
   font: inherit;
@@ -284,10 +286,14 @@ main,
 .entry {
   display: grid;
   gap: var(--space-md);
-  padding: var(--space-xl) 0;
+  padding-bottom: var(--space-xl);
+}
+/* A rule only between two *visible* entries. (:first-child would still count
+   entries hidden by the filter, leaving a stray rule on top.) */
+.entry:not([hidden]) ~ .entry:not([hidden]) {
+  padding-top: var(--space-xl);
   border-top: 1px solid var(--rule);
 }
-.entry:first-child { border-top: 0; padding-top: 0; }
 .entry[hidden] { display: none; }
 
 /* The one animation on the page: entries fade in after a filter change,
