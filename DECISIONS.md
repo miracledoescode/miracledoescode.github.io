@@ -46,3 +46,15 @@ Every call I made on my own while building this, one line each: decision, then w
 - Renamed "Intro" to no visible heading: the `h1` is the name, and a label above it would be a kicker.
 - Section order kept as briefed: intro, selected work, how I work, stack, contact, footer.
 - Stack uses a `<dl>`: it is literally terms (Languages/Backend/Tools) and their details.
+
+## Review and QA
+- Ran the `/design-review` and `/qa` checks by hand with Playwright instead of through gstack: both skills drive gstack's headless browser, which wouldn't start on this machine. The checks were screenshots at 360/768/1440, light and dark, console errors, horizontal overflow, tab order and focus, filter counts, theme persistence, copy button, no-JS render, and every link.
+- Removed the font `<link rel="preload">`: with `crossorigin` it threw a CORS console error over file:// (double-click), and without it the preload goes unused. `@font-face` alone loads fine.
+- Mobile header is two rows (mark + toggle, then nav) and not sticky: a sticky two-row bar took 128px of a 740px-tall phone screen.
+- Header rule runs full width with its contents aligned to the page column: it ran 40px past the content edges at 1440px.
+- Widened the desktop section-title column from 14rem to 16rem: "Selected work" was wrapping onto two lines.
+- LinkedIn returns HTTP 999 to scripts (its bot wall), so its link was checked by URL format only.
+
+## Docs
+- `WHATSAPP.txt` is git-ignored: it's a private message to my lecturer, not something for the public repo.
+- `EXPLAIN.md`, `DECISIONS.md`, `DESIGN.md` and `CONTENT.md` are committed: they help a grader see the process, and the browser never loads them.
