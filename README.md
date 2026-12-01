@@ -30,4 +30,3 @@ python -m http.server 8000
 | `favicon.svg` | Tab icon |
 | `DESIGN.md` | Design system: palette, type, spacing, rules |
 | `CONTENT.md` | Source copy for every section |
-| `EXPLAIN.md` | Walkthrough of the code and likely questions |
