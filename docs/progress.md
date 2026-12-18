@@ -36,3 +36,6 @@ Decisions: D9 ("also on github" is hidden while it has no rows), D10 (row descri
 ## 2026-12-18 - item 6: deploy workflow
 Done. .github/workflows/deploy.yml per Astro's GitHub Pages guide: actions/checkout@v7, withastro/action@v6 (runs `npm test && npm run build`, so a red test blocks the deploy), actions/deploy-pages@v5. Triggers: push to main, workflow_dispatch, daily cron `17 5 * * *` (06:17 Lagos). Permissions: contents read, pages write, id-token write. GITHUB_TOKEN is passed only to the build step. No older workflow existed.
 Check: YAML parses (PyYAML). actionlint isn't installed, so it wasn't run. Decisions: D11.
+
+## 2026-12-18 - item 7: docs
+Done. README (stack, how the daily rebuild works, adding a project, running on Windows, re-enabling the schedule after GitHub's 60-day pause) and EXPLAIN.md (build-time data flow, filters, fallback, components, no-JS behaviour, tests, deploy) rewritten in plain English. Copy rules added as invariants to the local CLAUDE.md (git-ignored).

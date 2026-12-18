@@ -1,85 +1,56 @@
 # How this site works
 
-A plain-English walkthrough, so I can explain any line of it.
+A plain-English walkthrough of the whole thing, so I can explain any part of it.
 
-## The files
+## The big idea
 
-**`index.html`** holds all the content. It's one page, built from semantic tags:
-- `<header>` has my name as a plain text link back to the top, a `<nav>` with in-page links to each section, and the theme button.
-- `<main id="main">` holds five `<section>`s: intro, selected work, how I work, stack, contact. Each section has `aria-labelledby` pointing at its heading, so screen readers announce "Selected work, region".
-- Each project is an `<article>`, because each one makes sense on its own. Inside it, a `<ul>` holds the metadata (number, language, stack) and a `<div>` holds the heading and text.
-- The stack uses a `<dl>` (description list): `<dt>` is the group ("Languages") and `<dd>` is the list of tools.
-- `<footer>` closes the page.
-- Heading order is strict: one `<h1>` (my name), an `<h2>` per section, an `<h3>` per project. No levels are skipped.
-- The first link on the page is "Skip to content". It's invisible until you press Tab, and it lets keyboard users jump past the nav.
-- The `<head>` has the title, a meta description (what Google shows), Open Graph tags (what WhatsApp, X and LinkedIn show when the link is shared), the favicon, and a tiny inline script that applies a saved dark theme before the page paints, so there's no white flash.
+The site is static: GitHub Pages serves finished HTML files, and there's no server running code when you visit. To keep it current without me editing anything, the **build** does the fetching. Every day a GitHub Action runs Astro, Astro asks the GitHub API for my latest public activity, and the result is baked into fresh HTML and deployed. "Self-updating" is just a scheduled rebuild.
 
-**`css/style.css`** holds all the styling, in this order:
-1. `@font-face` rules load the two self-hosted fonts from `fonts/`. `font-display: swap` shows text in a fallback font straight away and swaps it once the real font arrives.
-2. `:root` holds the **custom properties** (CSS variables): colours, font sizes, spacing, max widths. Everything else uses `var(--name)`, so changing one value changes it everywhere.
-3. The dark theme simply redefines the colour variables. It applies if the OS prefers dark (`prefers-color-scheme`) and I haven't chosen light, or if I clicked the toggle (`data-theme="dark"` on `<html>`).
-4. Base styles, the header, the intro, sections, filters, entries, stack, contact and footer.
-5. Two `min-width` media queries add layout as the screen gets wider, plus a `prefers-reduced-motion` block at the end.
+That's why there's no client-side fetching, no API key in the browser, and no bot commits.
 
-**`js/main.js`** is about 100 lines and adds three features. It's wrapped in an IIFE (`(function () { ... })()`) so its variables don't leak into the global scope. It loads with `defer`, so it runs after the HTML is parsed.
+## The build, step by step
 
-**`fonts/`** holds the `.woff2` files and their OFL licence files (the licence allows self-hosting).
+1. **`src/pages/index.astro`** runs once at build time. The part between the `---` fences is TypeScript that runs during the build, not in the browser.
+2. It reads `src/content/projects.json` and checks it with `parseProjects()` (`src/lib/projects.ts`). A typo, like a missing field or a bad repo name, stops the build with a clear message instead of shipping a broken page.
+3. It calls `getGithubData()` (`src/lib/github.ts`), which fetches four things in parallel:
+   - **work status:** for each project repo, the date of its last commit. Within 30 days of the build it's "active", otherwise "quiet since mon yyyy". A `status_override` in projects.json (like "paused") always wins.
+   - **recently:** my public events. Pushes only count if they went to the repo's **default branch**, because feature-branch names can be messy. GitHub's events API no longer includes commit messages or PR titles, so the code fetches each head commit or pull request to get its headline. Merge, chore and bump commits are skipped, and a squash commit is dropped when its pull request is already listed.
+   - **open source:** a search for my merged PRs to other people's repos.
+   - **also on github:** my public, non-fork repos that have a description and aren't already listed or ignored.
+4. Every repo is checked for `private: false` before it can appear. With a personal token, GitHub search also returns private repos, and those must never leak onto the site.
+5. Every piece of text from the API goes through `isClean()`, which drops anything containing a banned word (copy rules 1 and 2). The words are stored reversed in the code, so the repo itself never contains them.
+6. **Fallback:** each section is wrapped in a try/catch. If GitHub fails, rate-limits, or a request hangs for more than 10 seconds, that one section uses `src/data/github-snapshot.json`. For work, only the status comes from the snapshot, and it's recomputed from the stored date, so it can't stay "active" forever.
+7. Astro escapes all text by default. The code never uses `set:html`, so a commit message like `<script>` shows up as plain text. A test enforces this.
 
-**`favicon.svg`** is the tab icon. SVG stays sharp at any size.
+## The page
 
-`DESIGN.md`, `CONTENT.md` and this file are documentation. The browser never loads them.
+- **`Header.astro`**: the pixel monitor mark (an SVG on a 12×10 grid), the nav, the Lagos clock (`Intl.DateTimeFormat` with `timeZone: 'Africa/Lagos'`), the theme toggle and the find button. A small observer boxes the nav link for the section you're reading.
+- **`Hero.astro`**: the pixel scene is hand-drawn SVG `<rect>`s with `shape-rendering: crispEdges`, so the pixels stay sharp. Colours come from CSS classes (`.k` ink, `.a` accent…), so the drawing follows the theme. The laptop, phone and bot are `<a>` links to sections. The typing line holds the full text in the HTML; JavaScript only re-types it, and skips that under `prefers-reduced-motion`. Screen readers get the full sentence from a hidden copy.
+- **`Section.astro`** shows 4 rows and puts the rest inside `<details>`. That's a native show/hide, so "all →" works with JavaScript off.
+- **`Row.astro`**: a CSS grid of icon, name, description and label. The description is cut off with an ellipsis on wide screens and wraps on phones.
+- **`FindPalette.astro`**: a native `<dialog>`, which gives focus trapping and Escape-to-close for free. The input is a `combobox` pointing at a `listbox`, with `aria-activedescendant` marking the highlighted option, so screen readers follow the arrow keys.
+- **`Footer.astro`**: the contact links, the find button, the year and the little pixel figure.
 
-## Layout and responsiveness
+### Working without JavaScript
 
-- **Mobile first.** The base CSS is for a 360px phone: everything sits in one column. Media queries only *add* layout for bigger screens (`min-width`), so small phones never download desktop rules they then have to undo.
-- **760px and up (tablet):** each project becomes a two-column **CSS Grid** (`grid-template-columns: 11rem 1fr`), with the mono metadata on the left and the write-up on the right. The header becomes one row and sticks to the top.
-- **1100px and up (desktop):** every section becomes a grid with a 16rem left column for the section title and the content to its right. That gives the asymmetric, left-heavy layout. The section title is `position: sticky`, so it stays visible while you scroll a long section. My name spans both columns (`grid-column: 1 / -1`) on purpose, so it breaks out of the grid.
-- **Flexbox** handles one-dimensional rows: the nav links, the filter buttons, the link rows. `flex-wrap: wrap` lets them drop to a new line on small screens instead of overflowing.
-- **Fluid type:** `clamp(min, preferred, max)` lets headings scale smoothly with the window width, with no breakpoint jumps. For example, the name is `clamp(2.75rem, 1rem + 7vw, 6rem)`.
-- **Readable lines:** paragraphs are capped at `62ch` (about 62 characters), because very long lines are hard to read.
-- I tested at 360px, 768px and 1440px. There is no horizontal scrolling at any of them.
+The `<head>` runs a two-line inline script that adds a `js` class and applies a saved theme before paint, so there's no flash. Controls that only work with JS (clock, theme, find) carry `data-js-only` and stay hidden until that class exists.
 
-## The JavaScript features
+## Styling
 
-1. **Theme toggle.** Clicking it sets `data-theme="dark"` (or `"light"`) on `<html>` and saves the choice in `localStorage`. The CSS reacts to that attribute by swapping the colour variables. The inline script in `<head>` reads the saved value on the next visit before the page paints. `localStorage` calls sit in `try/catch` because some browsers throw in private mode.
-2. **Project filter.** The buttons carry `data-filter="go"` and so on, and each `<article>` carries `data-lang="go"`. One click listener sits on the button group (**event delegation**: one listener instead of six). It sets the `hidden` attribute on articles that don't match, updates `aria-pressed` on the buttons so screen readers know which filter is on, and writes "3 entries shown" into an `aria-live` region so that change gets announced too. Matching entries get a short fade-in class so you can see what changed.
-3. **Copy link.** It uses `navigator.clipboard.writeText()` to copy the site's URL, then shows "Copied" in an `aria-live` span. If the browser blocks the clipboard, it prints the URL instead so you can copy it by hand.
+`src/styles/global.css` holds everything. The colours are custom properties at the top. Dark mode redefines them, either from the OS setting or from the toggle (`data-theme` on `<html>`). There's one font family (JetBrains Mono, 400 and 700). The contrast ratios for every text pair are in `DESIGN.md`, and all of them pass WCAG AA.
 
-**No JS needed to read the content.** The three controls start with the `hidden` attribute in the HTML, and the script removes it once it has wired them up. With JavaScript off, you still get every project; you just don't see buttons that wouldn't work.
+## Tests
 
-## Accessibility
+`npm test` runs Vitest on recorded-shape fixtures in `tests/fixtures/api.ts`, with no network. The tests cover:
+- the status rules
+- the word guard
+- default-branch-only pushes and the skip rules
+- squash dedupe
+- private and ignored repos being dropped
+- per-section fallback and recomputed fallback status
+- a scan of the committed files for banned words
+- the no-raw-HTML rule
 
-- Keyboard: everything clickable is a real `<a>` or `<button>`, so Tab, Enter and Space work for free. `:focus-visible` draws a 2px orange outline only for keyboard focus, not mouse clicks.
-- Contrast (WCAG AA needs 4.5:1 for body text): ink on paper is 15:1, grey text 6.1:1, orange links 5.0:1. In dark mode they are 14.7:1, 6.6:1 and 7.0:1.
-- Touch targets are at least 44px tall.
-- `prefers-reduced-motion: reduce` turns off the fade and smooth scrolling.
-- `lang="en"` is set on `<html>` so screen readers use the right pronunciation.
+## Deploying
 
-## Likely questions from my lecturer
-
-**1. Why no framework like React or Bootstrap?**
-The brief required plain HTML, CSS and JS. It's also the right size of tool: one static page doesn't need a virtual DOM or a build step. Plain files load faster and open by double-clicking.
-
-**2. What's the difference between Grid and Flexbox, and where did you use each?**
-Flexbox lays things out in one direction (a row or a column), so I used it for the nav, the button rows and the link rows. Grid handles two dimensions (rows and columns together), so I used it for the project entries (metadata column plus text column) and the desktop section layout (title column plus content column).
-
-**3. What does "mobile first" mean in your CSS?**
-The default styles are for small screens, and `@media (min-width: ...)` blocks add layout for wider screens. The opposite approach (desktop first, with `max-width` overrides) makes phones load and then undo desktop styles.
-
-**4. What are CSS custom properties and why use them?**
-They're variables, like `--accent: #B83A00`, used as `color: var(--accent)`. All colours, spacing and type sizes are defined once in `:root`. Dark mode works by redefining just the colour variables, with no duplicated rules.
-
-**5. How does the dark mode remember my choice?**
-The click handler saves `"dark"` or `"light"` in `localStorage`. A small script in the `<head>` reads it before the page renders and sets `data-theme` on `<html>`. If nothing is saved, the CSS follows the OS setting through `prefers-color-scheme`.
-
-**6. Why is the theme script inline in the head but `main.js` is at the bottom with `defer`?**
-The theme has to be set before the first paint, or a dark-mode user sees a white flash. Everything else can wait until the HTML is parsed, which is what `defer` does, so it doesn't block rendering.
-
-**7. How did you make it accessible?**
-Semantic tags (header, nav, main, section, article, footer), one h1 and no skipped heading levels, a skip link, visible focus outlines, `aria-pressed` on filter buttons, `aria-live` regions for the filter count and the copy message, AA contrast in both themes, 44px touch targets, and reduced-motion support.
-
-**8. Why self-host the fonts instead of using Google Fonts?**
-No third-party request means faster loading, no tracking, and the site still works offline when opened from disk. The fonts are licensed under OFL, which allows bundling them. `font-display: swap` keeps text visible while they load.
-
-**Bonus: what's `event.target.closest('.filter')` doing?**
-The click might land on the button itself or on text inside it. `closest()` walks up from whatever was clicked to the nearest element matching `.filter`, or returns `null` if the click wasn't on a button.
+`.github/workflows/deploy.yml` checks out the repo and runs `withastro/action`, which installs dependencies and runs `npm test && npm run build` with the workflow's own read-only `GITHUB_TOKEN`. Then `actions/deploy-pages` publishes `dist/`. It runs on push to main, by hand, and daily at 06:17 Lagos time. GitHub pauses scheduled workflows after 60 days of no repo activity; the README says how to turn it back on.
