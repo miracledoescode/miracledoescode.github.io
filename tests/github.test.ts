@@ -144,7 +144,8 @@ describe('fallback', () => {
 describe('committed files', () => {
   it('contain neither banned word (copy rules 1 and 2)', () => {
     const files = import.meta.glob<string>(
-      ['../src/**/*', '../scripts/**/*', '../docs/**/*', '../*.md', '../.github/**/*', '../public/**/*.svg', '../tests/**/*', '../package.json', '../.gitignore', '../astro.config.mjs'],
+      ['../src/**/*', '../scripts/**/*', '../docs/**/*', '../CONTENT.md', '../DESIGN.md', '../EXPLAIN.md', '../README.md', // committed docs only: local, git-ignored notes may name the tools
+       '../.github/**/*', '../public/**/*.svg', '../tests/**/*', '../package.json', '../.gitignore', '../astro.config.mjs'],
       { query: '?raw', import: 'default', eager: true },
     );
     expect(Object.keys(files).length).toBeGreaterThan(10);

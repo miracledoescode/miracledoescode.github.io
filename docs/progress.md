@@ -50,8 +50,8 @@ Checks: 19/19 tests, astro check 0 errors, build passes, the handoff's banned-wo
 Decisions: D12, D13.
 
 ### For Miracle
-1. Look at the screenshots in `.claude/screenshots/` (360 and 1440, light and dark, plus 360 with JS off).
-2. Review and merge the `redesign` branch into `main` (it lives in the worktree `.claude/worktrees/redesign`).
+1. Look at the screenshots in the local tool folder's `screenshots/` (360 and 1440, light and dark, plus 360 with JS off). It is git-ignored.
+2. Merge the `redesign` branch into `main` (done 2026-12-18, fast-forward).
 3. In the repo's **Settings → Pages**, set **Source** to **GitHub Actions**.
 4. Push `main`. Then open the **Actions** tab, check that the **Deploy** run is green, and open https://miracledoescode.github.io.
 5. Confirm D2 (the university line is gone from About) and D7 (update Node to 22.23.4+, then bump astro to the latest version).
