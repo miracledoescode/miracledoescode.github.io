@@ -20,3 +20,9 @@ Checks: `npm run build` produces dist/, `npx astro check` 0 errors, .gitignore c
 
 ## 2026-12-18 - item 3: src/content/projects.json
 Done. 8 entries (corridor, deck, loopz, clavis, fairvalue, chat, e-barcs, latch); e-barcs and latch have repo null. `ignore` lists the old learning/portfolio repos and the private e-barcsmfb/flow. Validated by a hand-written guard in src/lib/projects.ts (no extra dependency). Tests: tests/projects.test.ts (2). Decisions: D4.
+
+## 2026-12-18 - item 4: src/lib/github.ts (build-time data)
+Done. Pure helpers plus fetchers with an injected Fetcher; each section falls back to src/data/github-snapshot.json on its own (work keeps current copy and only borrows the snapshot's status). `npm run snapshot` refreshes the snapshot locally and refuses to write in CI or when any section failed.
+Tests: tests/github.test.ts (13) with fixtures in tests/fixtures/api.ts, no network: status rules, word guard, skip rules, default-branch-only pushes, private/ignored repos dropped, fallback, no raw-HTML rendering. 15/15 green, astro check clean.
+Real data (unauthenticated run, 2026-12-18): 8 work rows, 2 recently, 6 open source (incl. the F1 Race Replay PR; the private e-barcsmfb/flow PRs are excluded), 0 also-on-github (every public repo with a description is curated or ignored).
+Bug found by the tests and fixed: a row dropped by the word guard used to count toward the 5-row limit. Decisions: D5, D6, D8.

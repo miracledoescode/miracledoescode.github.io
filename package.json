@@ -8,7 +8,7 @@
     "preview": "astro preview",
     "check": "astro check",
     "test": "vitest run",
-    "snapshot": "node scripts/snapshot.ts"
+    "snapshot": "node scripts/snapshot.mjs"
   },
   "engines": {
     "node": ">=22.22.0"
