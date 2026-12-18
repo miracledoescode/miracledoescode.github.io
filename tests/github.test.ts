@@ -7,10 +7,11 @@ import {
 } from '../src/lib/github.ts';
 import { parseProjects } from '../src/lib/projects.ts';
 import type { Fetcher, GithubData } from '../src/lib/types.ts';
-import { BANNED_A, BANNED_B, NOW, api } from './fixtures/api.ts';
+import { BANNED_A, BANNED_B, NOW, STATUS, api } from './fixtures/api.ts';
 
 const pf = parseProjects(raw);
 const fake: Fetcher = async (path) => {
+  if (STATUS[path]) throw new HttpError(STATUS[path], path);
   if (path in api) return api[path];
   throw new HttpError(404, path);
 };
@@ -52,6 +53,11 @@ describe('work', () => {
     expect(by('loopz').label).toBe('typescript · quiet since oct 2026');
     expect(by('latch')).toMatchObject({ url: null, label: 'private · in progress' });
     expect(by('e-Barcs onboarding and KYC').url).toBeNull();
+    expect(by('chat').label).toBe('javascript · quiet since jul 2026'); // empty repo (409) -> pushed_at
+    expect(by('deck').lastActivity).toBe('2026-12-10T10:00:00Z');
+  });
+  it('shows just the label when the date is unknown', () => {
+    expect(statusFor(null, null, NOW)).toBeNull();
   });
 });
 
@@ -70,6 +76,8 @@ describe('recently', () => {
     expect(all).not.toContain('Merge pull request'); // merge commit skipped
     expect(all).not.toContain('e-barcsmfb'); // private repo PR dropped
     expect(all).not.toContain('miracledoescode.github.io'); // ignored repo
+    expect(all).not.toContain('(#18)'); // squash commit deduped against its PR
+    expect(all).not.toContain('Abandoned idea'); // closed without merging
     expect(rows[1]).toMatchObject({ name: 'corridor', label: 'dec 08' });
   });
 });
@@ -77,7 +85,7 @@ describe('recently', () => {
 describe('open source', () => {
   it('drops private, unknown, ignored and banned repos', async () => {
     const rows = await fetchOpenSource(fake, pf);
-    expect(rows.map((r) => r.name)).toEqual(['Jothankato05/Pronexa', 'IAmTomShaw/f1-race-replay']);
+    expect(rows.map((r) => r.name)).toEqual(['Jothankato05/Pronexa', 'IAmTomShaw/f1-race-replay']); // newest merge first
     expect(rows[1]!.label).toBe('jun 2026');
   });
 });
@@ -102,6 +110,27 @@ describe('fallback', () => {
     expect(d.work[0]!.desc).toBe(pf.projects[0]!.copy);
     expect(logs.length).toBe(4);
   });
+  it('recomputes fallback status from the stored date: stale "active" decays, new overrides win, unconfirmed repos are not linked', async () => {
+    const later = new Date('2027-03-01T00:00:00Z');
+    const snap: GithubData = { ...snapshot, work: [
+      { name: 'deck', url: 'https://github.com/dev-dami/deck', desc: 'old', label: 'go · active', lastActivity: '2026-12-10T10:00:00Z' },
+      { name: 'loopz', url: null, desc: 'old', label: 'typescript', lastActivity: null },
+    ] };
+    const withOverride = { ...pf, projects: pf.projects.map((p) => (p.slug === 'clavis' ? { ...p, status_override: 'archived' } : p)) };
+    const d = await getGithubData({ fetcher: rateLimited, projects: withOverride, snapshot: snap, now: later, log: () => {} });
+    const by = (n: string) => d.work.find((r) => r.name === n)!;
+    expect(by('deck')).toMatchObject({ label: 'go · quiet since dec 2026', url: 'https://github.com/dev-dami/deck', desc: pf.projects[1]!.copy });
+    expect(by('loopz').url).toBeNull();
+    expect(by('clavis').label).toBe('python · archived');
+  });
+  it('falls back per section: one failing section leaves the others live', async () => {
+    const searchDown: Fetcher = (path) => (path.startsWith('search/') ? rateLimited(path) : fake(path));
+    const d = await getGithubData({ fetcher: searchDown, projects: pf, snapshot, now: NOW, log: () => {} });
+    expect(d.live).toBe(false);
+    expect(d.openSource).toEqual(snapshot.openSource);
+    expect(d.also.map((r) => r.name)).toEqual(['newtool', 'older']);
+    expect(d.recently).toHaveLength(5);
+  });
   it('is live when every section succeeds', async () => {
     const d = await getGithubData({ fetcher: fake, projects: pf, snapshot, now: NOW, log: () => {} });
     expect(d.live).toBe(true);
@@ -112,9 +141,20 @@ describe('fallback', () => {
   });
 });
 
+describe('committed files', () => {
+  it('contain neither banned word (copy rules 1 and 2)', () => {
+    const files = import.meta.glob<string>(
+      ['../src/**/*', '../scripts/**/*', '../docs/**/*', '../*.md', '../.github/**/*', '../public/**/*.svg', '../tests/**/*', '../package.json'],
+      { query: '?raw', import: 'default', eager: true },
+    );
+    expect(Object.keys(files).length).toBeGreaterThan(10);
+    for (const [f, text] of Object.entries(files)) expect(isClean(text), f).toBe(true);
+  });
+});
+
 describe('escaping', () => {
   it('no component renders raw HTML', () => {
-    const files = import.meta.glob<string>('../src/**/*.{astro,ts}', { query: '?raw', import: 'default', eager: true });
+    const files = import.meta.glob<string>('../src/**/*.{astro,ts,js,mjs,md,mdx}', { query: '?raw', import: 'default', eager: true });
     expect(Object.keys(files).length).toBeGreaterThan(2);
     for (const [f, text] of Object.entries(files)) expect(text, f).not.toMatch(/set:html|innerHTML/);
   });

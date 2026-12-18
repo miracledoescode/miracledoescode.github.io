@@ -16,9 +16,11 @@ export interface Row {
   desc: string;
   label: string;
 }
+/** Work rows keep their last-activity date so a fallback build can recompute the status. */
+export interface WorkRow extends Row { lastActivity: string | null }
 export interface GithubData {
   generatedAt: string;
-  work: Row[];
+  work: WorkRow[];
   recently: Row[];
   openSource: Row[];
   also: Row[];

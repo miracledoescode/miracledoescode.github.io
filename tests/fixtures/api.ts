@@ -22,6 +22,8 @@ const prEvent = (repoName: string, number: number, action: string, created: stri
   payload: { action, number, pull_request: { url: `https://api.github.com/repos/${repoName}/pulls/${number}` } },
 });
 
+export const STATUS: Record<string, number> = { 'repos/miracledoescode/chat/commits?per_page=1': 409 };
+
 export const NOW = new Date('2026-12-18T05:17:00Z');
 
 export const api: Record<string, unknown> = {
@@ -36,14 +38,16 @@ export const api: Record<string, unknown> = {
   'repos/miracledoescode/clavis/commits?per_page=1': [commit('k1', 'x', '2026-09-19T17:55:40Z')],
   'repos/miracledoescode/fairvalue': repo('miracledoescode/fairvalue'),
   'repos/miracledoescode/fairvalue/commits?per_page=1': [commit('f1', 'x', '2026-08-12T15:04:13Z')],
-  'repos/miracledoescode/chat': repo('miracledoescode/chat'),
-  'repos/miracledoescode/chat/commits?per_page=1': [commit('h1', 'x', '2026-07-30T15:21:17Z')],
+  // chat's commits endpoint answers 409 (empty repo) in tests; status then comes from pushed_at.
+  'repos/miracledoescode/chat': repo('miracledoescode/chat', { pushed_at: '2026-07-30T15:21:17Z' }),
 
   // recently
   'users/miracledoescode/events/public?per_page=100': [
     { type: 'WatchEvent', repo: { name: 'someone/thing' }, created_at: '2026-12-11T20:20:41Z', payload: { action: 'started' } },
     push('miracledoescode/corridor', `refs/heads/${BANNED_A.toLowerCase()}/review-x`, 'feat1', '2026-12-08T14:08:27Z'),
+    push('miracledoescode/corridor', 'refs/heads/main', 'squash1', '2026-12-08T14:08:30Z'),
     prEvent('miracledoescode/corridor', 18, 'merged', '2026-12-08T14:08:28Z'),
+    prEvent('miracledoescode/corridor', 19, 'closed', '2026-12-08T14:08:28Z'),
     push('miracledoescode/corridor', 'refs/heads/main', 'main1', '2026-12-08T14:08:29Z'),
     push('miracledoescode/corridor', 'refs/heads/main', 'merge1', '2026-12-08T14:00:00Z'),
     push('miracledoescode/corridor', 'refs/heads/main', 'dirty1', '2026-12-07T14:00:00Z'),
@@ -55,12 +59,14 @@ export const api: Record<string, unknown> = {
     push('dev-dami/deck', 'refs/heads/main', 'deck2', '2026-10-22T21:44:08Z'),
     push('dev-dami/deck', 'refs/heads/main', 'deck3', '2026-10-21T21:44:08Z'),
   ],
-  'repos/miracledoescode/corridor/pulls/18': { title: 'Write the case study README', html_url: 'https://github.com/miracledoescode/corridor/pull/18' },
+  'repos/miracledoescode/corridor/pulls/18': { title: 'Write the case study README', html_url: 'https://github.com/miracledoescode/corridor/pull/18', merged_at: '2026-12-08T14:08:28Z' },
+  'repos/miracledoescode/corridor/commits/squash1': commit('squash1', 'Write the case study README (#18)'),
+  'repos/miracledoescode/corridor/pulls/19': { title: 'Abandoned idea', html_url: 'https://github.com/miracledoescode/corridor/pull/19', merged_at: null },
   'repos/miracledoescode/corridor/commits/main1': commit('main1', 'Mark corridor as paused\n\nlong body'),
   'repos/miracledoescode/corridor/commits/merge1': commit('merge1', 'Merge pull request #17 from x/y'),
   'repos/miracledoescode/corridor/commits/dirty1': commit('dirty1', `notes from ${BANNED_A} session`),
   'repos/Jothankato05/Pronexa': repo('Jothankato05/Pronexa'),
-  'repos/Jothankato05/Pronexa/pulls/3': { title: 'Photo mode: trained dish classifier', html_url: 'https://github.com/Jothankato05/Pronexa/pull/3' },
+  'repos/Jothankato05/Pronexa/pulls/3': { title: 'Photo mode: trained dish classifier', html_url: 'https://github.com/Jothankato05/Pronexa/pull/3', merged_at: '2026-11-21T07:06:08Z' },
   'repos/e-barcsmfb/other': repo('e-barcsmfb/other', { private: true }),
   'repos/dev-dami/deck/commits/deck1': commit('deck1', 'Check agent CLIs in parallel'),
   'repos/dev-dami/deck/commits/deck2': commit('deck2', 'chore: bump deps'),

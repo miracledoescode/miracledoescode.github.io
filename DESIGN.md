@@ -93,7 +93,7 @@ Every text pair passes AA for normal text. `rule` and `screen-dim` are decorativ
 - Do draw every pixel asset by hand in code, and keep it original.
 - Don't copy anything from the reference site: no text, no images, no SVGs, no code.
 - Don't use purple, blue, gradients, glass, shadows, rounded cards, emoji icons, skill bars or buzzwords.
-- Don't use the word "student", and don't name the AI tools used to build the site.
+- Don't use the words banned by copy rules 1 and 2, and don't name the AI tools used to build the site.
 - Don't use `set:html` on any text that came from the GitHub API.
 
 ## Decisions Log
