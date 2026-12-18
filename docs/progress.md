@@ -13,3 +13,7 @@ Decisions: D1, D2.
 
 ## 2026-12-18 - item 1: rewrite DESIGN.md
 Done. One mono family (JetBrains Mono 400/700), cream paper #F5F0E4, single orange accent, notebook rows, pixel hero. Contrast table for every text pair in both themes (lowest 5.07:1). Old system marked superseded. Decisions: D3.
+
+## 2026-12-18 - item 2: scaffold Astro
+Done. Astro 7.4.1 (pinned: newest release whose engine range accepts the local Node 22.23.2; 7.4.2+ need 22.23.4), TypeScript 6.0.3 (@astrojs/check accepts ^5 || ^6), strictest tsconfig. index.html, css/ and js/ removed; fonts and favicon moved to public/. Added JetBrains Mono 700 from the official JetBrains release (OFL). Bricolage dropped.
+Checks: `npm run build` produces dist/, `npx astro check` 0 errors, .gitignore covers node_modules/, dist/, .astro/, .env. Decisions: D7.
