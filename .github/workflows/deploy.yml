@@ -1,0 +1,46 @@
+# Builds the site and deploys it to GitHub Pages.
+# Runs on every push to main, by hand (Actions tab -> Deploy -> Run workflow), and once a day
+# so the GitHub sections (status, recently, open source, also on github) stay current.
+# It never commits anything back to the repo.
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: "17 5 * * *" # 05:17 UTC = 06:17 in Lagos
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Test and build
+        uses: withastro/action@v6
+        with:
+          build-cmd: npm test && npm run build
+        env:
+          # The workflow's own token: read-only, public data, and it only reaches the build step.
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

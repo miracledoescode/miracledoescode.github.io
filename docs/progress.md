@@ -32,3 +32,7 @@ Done. Components: Header (pixel monitor mark, lowercase nav with wavy underline 
 Checks (Playwright against `astro preview`, Chrome): no horizontal scroll at 360, 768 and 1440 in light and dark; JS off shows every section, "all →" opens, the JS-only controls stay hidden; no console errors; one h1 and an ordered h2 per section; Ctrl+K opens find, typing "loo" + Enter jumps to #work-loopz, Escape closes. Lighthouse accessibility: 100.
 Fixed during QA: long names and labels overlapped at 360px; the footer rule ran wider than the column.
 Decisions: D9 ("also on github" is hidden while it has no rows), D10 (row descriptions are one line with an ellipsis on wide screens, the full text sits in a title tooltip, and it wraps on phones).
+
+## 2026-12-18 - item 6: deploy workflow
+Done. .github/workflows/deploy.yml per Astro's GitHub Pages guide: actions/checkout@v7, withastro/action@v6 (runs `npm test && npm run build`, so a red test blocks the deploy), actions/deploy-pages@v5. Triggers: push to main, workflow_dispatch, daily cron `17 5 * * *` (06:17 Lagos). Permissions: contents read, pages write, id-token write. GITHUB_TOKEN is passed only to the build step. No older workflow existed.
+Check: YAML parses (PyYAML). actionlint isn't installed, so it wasn't run. Decisions: D11.
