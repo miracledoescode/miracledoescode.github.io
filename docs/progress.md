@@ -10,3 +10,6 @@ Done. Check: `grep -inE 'student|claude' CONTENT.md` prints nothing.
 - Added deck (dev-dami/deck, Go, built with a friend).
 - Added the "now" line: open to remote part-time work from January 2027, 10+ hours a week.
 Decisions: D1, D2.
+
+## 2026-12-18 - item 1: rewrite DESIGN.md
+Done. One mono family (JetBrains Mono 400/700), cream paper #F5F0E4, single orange accent, notebook rows, pixel hero. Contrast table for every text pair in both themes (lowest 5.07:1). Old system marked superseded. Decisions: D3.
