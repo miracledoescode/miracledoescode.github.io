@@ -1,0 +1,55 @@
+---
+// Pixel monitor mark, lowercase nav, Lagos clock, theme toggle and find. Clock, toggle and find need JS, so they stay hidden without it.
+const nav = [['about', '#about'], ['work', '#work'], ['open source', '#open-source'], ['contact', '#contact']];
+---
+<header class="hdr">
+  <a class="hdr-home" href="#top" aria-label="Miracle Mathew, back to top">
+    <svg class="mark px" viewBox="0 0 12 10" aria-hidden="true">
+      <rect class="k" x="0" y="0" width="12" height="8" /><rect class="s" x="1" y="1" width="10" height="6" />
+      <rect class="a" x="2" y="2" width="1" height="1" /><rect class="st" x="3" y="3" width="1" height="1" /><rect class="a" x="2" y="4" width="1" height="1" />
+      <rect class="st" x="5" y="5" width="3" height="1" /><rect class="k" x="5" y="8" width="2" height="1" /><rect class="k" x="3" y="9" width="6" height="1" />
+    </svg>
+  </a>
+  <nav aria-label="sections">
+    <ul class="nav">{nav.map(([label, href]) => <li><a href={href}>{label}</a></li>)}</ul>
+  </nav>
+  <div class="tools">
+    <span id="clock" data-js-only aria-label="local time in Lagos"></span>
+    <button class="btn" type="button" id="theme-toggle" data-js-only>dark</button>
+    <button class="btn" type="button" data-find data-js-only aria-haspopup="dialog">find <kbd>ctrl k</kbd></button>
+  </div>
+</header>
+
+<script>
+  // Live clock in Lagos time (WAT).
+  const clock = document.getElementById('clock');
+  if (clock) {
+    const fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Lagos', hour: '2-digit', minute: '2-digit' });
+    const tick = () => { clock.textContent = `${fmt.format(new Date())} wat`; };
+    tick();
+    setInterval(tick, 15_000);
+  }
+
+  // Theme toggle: remembers the choice; otherwise follows the OS.
+  const btn = document.getElementById('theme-toggle');
+  const root = document.documentElement;
+  const isDark = () => root.dataset['theme'] === 'dark' || (!root.dataset['theme'] && matchMedia('(prefers-color-scheme: dark)').matches);
+  const label = () => { if (btn) { btn.textContent = isDark() ? 'light' : 'dark'; btn.setAttribute('aria-label', `switch to ${btn.textContent} theme`); } };
+  label();
+  btn?.addEventListener('click', () => {
+    root.dataset['theme'] = isDark() ? 'light' : 'dark';
+    try { localStorage.setItem('theme', root.dataset['theme']); } catch { /* private mode */ }
+    label();
+  });
+
+  // Box the nav link for the section in view.
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.nav a')];
+  const targets = links.map((a) => document.querySelector(a.hash)).filter((el): el is Element => !!el);
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      for (const a of links) a.toggleAttribute('aria-current', a.hash === `#${e.target.id}`);
+    }
+  }, { rootMargin: '-40% 0px -55% 0px' });
+  targets.forEach((t) => io.observe(t));
+</script>

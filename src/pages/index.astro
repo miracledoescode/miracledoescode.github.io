@@ -1,3 +1,94 @@
 ---
+import { GITHUB_TOKEN } from 'astro:env/server';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Section, { type Item } from '../components/Section.astro';
+import FindPalette, { type FindItem } from '../components/FindPalette.astro';
+import Footer from '../components/Footer.astro';
+import type { Icon } from '../components/Row.astro';
+import rawProjects from '../content/projects.json';
+import rawSnapshot from '../data/github-snapshot.json';
+import { getGithubData, makeFetcher } from '../lib/github.ts';
+import { parseProjects } from '../lib/projects.ts';
+import type { GithubData } from '../lib/types.ts';
+
+// Everything below runs once, at build time.
+const projects = parseProjects(rawProjects);
+const data = await getGithubData({
+  fetcher: makeFetcher(GITHUB_TOKEN),
+  projects,
+  snapshot: rawSnapshot as GithubData,
+  now: new Date(),
+});
+
+const WORK_ICONS: Record<string, Icon> = {
+  corridor: 'chart', deck: 'terminal', loopz: 'phone', clavis: 'candles', fairvalue: 'mail', chat: 'chat', 'e-barcs': 'doc', latch: 'lock',
+};
+const work: Item[] = data.work.map((r, i) => {
+  const slug = projects.projects[i]!.slug;
+  return { name: r.name, url: r.url, desc: r.desc, label: r.label, icon: WORK_ICONS[slug] ?? 'repo', id: `work-${slug}` };
+});
+const recently: Item[] = data.recently.map((r) => ({ ...r, icon: r.url?.includes('/pull/') ? 'pr' : 'commit' }));
+const openSource: Item[] = data.openSource.map((r) => ({ ...r, icon: 'pr' }));
+const also: Item[] = data.also.map((r) => ({ ...r, icon: 'repo' }));
+
+const find: FindItem[] = [
+  { label: 'work', hint: 'section', href: '#work' },
+  { label: 'recently', hint: 'section', href: '#recently' },
+  { label: 'open source', hint: 'section', href: '#open-source' },
+  ...(also.length ? [{ label: 'also on github', hint: 'section', href: '#also' }] : []),
+  { label: 'about', hint: 'section', href: '#about' },
+  { label: 'contact', hint: 'section', href: '#contact' },
+  ...work.map((w) => ({ label: w.name, hint: 'project', href: `#${w.id}` })),
+];
+
+const title = 'Miracle Mathew · backend engineer';
+const description = 'Miracle Mathew builds backend systems and AI agents in Python, TypeScript and Go.';
 ---
-<html lang="en"><head><meta charset="utf-8"><title>Miracle Mathew</title></head><body><p>scaffold</p></body></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={Astro.site} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={Astro.site} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:site" content="@miraclesayscode" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#F5F0E4" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#171613" media="(prefers-color-scheme: dark)" />
+    <link rel="preload" href="/fonts/jetbrains-mono-400.woff2" as="font" type="font/woff2" crossorigin />
+    <!-- Before paint: mark JS as available and apply a saved theme, so there is no flash. -->
+    <script is:inline>
+      document.documentElement.classList.add('js');
+      try { var t = localStorage.getItem('theme'); if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t; } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">skip to content</a>
+    <Header />
+    <main id="main" tabindex="-1">
+      <Hero />
+      <Section id="work" title="work" items={work} />
+      <Section id="recently" title="recently" items={recently} empty="nothing public in the last few weeks." />
+      <Section id="open-source" title="open source" items={openSource} empty="no merged pull requests yet." />
+      {also.length > 0 && <Section id="also" title="also on github" items={also} />}
+      <Section id="about" title="about" items={[]}>
+        <div class="about">
+          <p>I build software for real problems: backend services, data pipelines and AI agents. I write mostly Python, plus Go and TypeScript, and I'm happiest on the backend and systems side. I'm working toward forward deployed engineering: go into a business, find what's actually broken, and ship the fix.</p>
+          <p>I build tools for problems I actually have, and I orchestrate AI agents to build them instead of hand-typing every line.</p>
+          <h3>now</h3>
+          <ul><li>open to remote part-time work from january 2027, 10+ hours a week.</li></ul>
+        </div>
+      </Section>
+    </main>
+    <Footer />
+    <FindPalette items={find} />
+  </body>
+</html>

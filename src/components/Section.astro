@@ -1,0 +1,22 @@
+---
+// Lowercase heading, 2px rule, the first 4 rows, and the rest behind "all →" (a <details>, so it works without JS).
+import Row, { type Icon } from './Row.astro';
+import type { Row as RowData } from '../lib/types.ts';
+export interface Item extends RowData { icon: Icon; id?: string }
+interface Props { id: string; title: string; items: Item[]; empty?: string }
+const { id, title, items, empty } = Astro.props;
+const first = items.slice(0, 4);
+const rest = items.slice(4);
+---
+<section class="sec" id={id} aria-labelledby={`${id}-h`}>
+  <div class="sec-h"><h2 id={`${id}-h`}>{title}</h2></div>
+  {items.length === 0 && empty && <p class="empty">{empty}</p>}
+  <ul>{first.map((r) => <Row {...r} />)}</ul>
+  {rest.length > 0 && (
+    <details class="sec-more">
+      <summary><span class="all">all {items.length} →</span><span class="less">fewer ↑</span></summary>
+      <ul>{rest.map((r) => <Row {...r} />)}</ul>
+    </details>
+  )}
+  <slot />
+</section>

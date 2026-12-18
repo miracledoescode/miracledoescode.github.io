@@ -1,0 +1,64 @@
+---
+// Keyboard-driven jump list (Ctrl+K, "/" or the find buttons). Escape closes (native <dialog>).
+export interface FindItem { label: string; hint: string; href: string }
+interface Props { items: FindItem[] }
+const { items } = Astro.props;
+---
+<dialog class="pal" id="find" aria-label="find">
+  <input id="find-q" type="text" role="combobox" aria-expanded="true" aria-controls="find-list" aria-autocomplete="list"
+    aria-label="jump to a section or project" placeholder="jump to…" autocomplete="off" spellcheck="false" />
+  <ul id="find-list" role="listbox" aria-label="results">
+    {items.map((it, i) => (
+      <li role="option" id={`find-${i}`} aria-selected="false" data-label={it.label.toLowerCase()}>
+        <a href={it.href} tabindex="-1">{it.label}<span>{it.hint}</span></a>
+      </li>
+    ))}
+  </ul>
+  <p class="hint">↑ ↓ move · enter jump · esc close</p>
+</dialog>
+
+<script>
+  const dlg = document.getElementById('find') as HTMLDialogElement | null;
+  const q = document.getElementById('find-q') as HTMLInputElement | null;
+  if (dlg && q) {
+    const all = [...dlg.querySelectorAll<HTMLLIElement>('li[role="option"]')];
+    let shown = all;
+    let sel = 0;
+    const paint = () => {
+      all.forEach((li) => li.setAttribute('aria-selected', 'false'));
+      const cur = shown[sel];
+      if (cur) { cur.setAttribute('aria-selected', 'true'); q.setAttribute('aria-activedescendant', cur.id); cur.scrollIntoView({ block: 'nearest' }); }
+      else q.removeAttribute('aria-activedescendant');
+    };
+    const filter = () => {
+      const v = q.value.trim().toLowerCase();
+      shown = all.filter((li) => { const hit = (li.dataset['label'] ?? '').includes(v); li.hidden = !hit; return hit; });
+      sel = 0;
+      paint();
+    };
+    let opener: HTMLElement | null = null;
+    const open = () => { opener = document.activeElement as HTMLElement | null; q.value = ''; filter(); dlg.showModal(); q.focus(); };
+    const go = (li: HTMLLIElement | undefined) => {
+      const href = li?.querySelector('a')?.getAttribute('href');
+      if (!href) return;
+      dlg.close();
+      location.hash = href;
+      document.querySelector<HTMLElement>(href)?.focus({ preventScroll: true });
+    };
+    dlg.addEventListener('close', () => { if (!location.hash) opener?.focus(); });
+    document.querySelectorAll('[data-find]').forEach((b) => b.addEventListener('click', open));
+    addEventListener('keydown', (e) => {
+      const typing = e.target instanceof HTMLElement && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName);
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); dlg.open ? dlg.close() : open(); }
+      else if (e.key === '/' && !typing && !dlg.open) { e.preventDefault(); open(); }
+    });
+    q.addEventListener('input', filter);
+    q.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown') { e.preventDefault(); sel = Math.min(sel + 1, shown.length - 1); paint(); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); sel = Math.max(sel - 1, 0); paint(); }
+      else if (e.key === 'Enter') { e.preventDefault(); go(shown[sel]); }
+    });
+    all.forEach((li) => li.addEventListener('click', (e) => { e.preventDefault(); go(li); }));
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); }); // click on backdrop
+  }
+</script>

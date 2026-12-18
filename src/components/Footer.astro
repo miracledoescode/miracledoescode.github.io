@@ -1,0 +1,20 @@
+---
+// Contact row, find button, year, and a tiny original pixel figure.
+const year = new Date().getFullYear();
+---
+<footer class="ftr" id="contact" tabindex="-1">
+  <h2 class="sr-only">contact</h2>
+  <ul class="links">
+    <li><a href="https://github.com/miracledoescode">github</a></li>
+    <li><a href="https://www.linkedin.com/in/miraclesayscode">linkedin</a></li>
+    <li><a href="https://x.com/miraclesayscode">x</a></li>
+  </ul>
+  <button class="btn" type="button" data-find data-js-only aria-haspopup="dialog">find</button>
+  <span class="copy">© {year} miracle mathew</span>
+  <svg class="figure px" viewBox="0 0 8 10" aria-hidden="true">
+    <rect class="k" x="2" y="0" width="4" height="1" /><rect class="k" x="1" y="1" width="6" height="3" />
+    <rect class="p" x="2" y="2" width="1" height="1" /><rect class="p" x="5" y="2" width="1" height="1" />
+    <rect class="a" x="1" y="4" width="6" height="3" /><rect class="k" x="0" y="5" width="1" height="2" /><rect class="k" x="7" y="4" width="1" height="1" />
+    <rect class="k" x="2" y="7" width="1" height="3" /><rect class="k" x="5" y="7" width="1" height="3" />
+  </svg>
+</footer>

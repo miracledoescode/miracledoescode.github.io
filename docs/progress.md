@@ -26,3 +26,9 @@ Done. Pure helpers plus fetchers with an injected Fetcher; each section falls ba
 Tests: tests/github.test.ts (13) with fixtures in tests/fixtures/api.ts, no network: status rules, word guard, skip rules, default-branch-only pushes, private/ignored repos dropped, fallback, no raw-HTML rendering. 15/15 green, astro check clean.
 Real data (unauthenticated run, 2026-12-18): 8 work rows, 2 recently, 6 open source (incl. the F1 Race Replay PR; the private e-barcsmfb/flow PRs are excluded), 0 also-on-github (every public repo with a description is curated or ignored).
 Bug found by the tests and fixed: a row dropped by the word guard used to count toward the 5-row limit. Decisions: D5, D6, D8.
+
+## 2026-12-18 - item 5: build the page
+Done. Components: Header (pixel monitor mark, lowercase nav with wavy underline and boxed active section, Lagos clock, theme toggle, find), Hero (the approved V2 pixel scene; laptop → work, phone → contact, bot → open source; typing line with an orange block cursor; pixel arrow), Section (4 rows plus a `<details>` "all N →"), Row (pixel icon, name with ↗, ellipsized description, label), FindPalette (native dialog, combobox + listbox, Ctrl+K or "/", arrows, Enter, Escape), Footer (github, linkedin, x, find, © year, pixel figure).
+Checks (Playwright against `astro preview`, Chrome): no horizontal scroll at 360, 768 and 1440 in light and dark; JS off shows every section, "all →" opens, the JS-only controls stay hidden; no console errors; one h1 and an ordered h2 per section; Ctrl+K opens find, typing "loo" + Enter jumps to #work-loopz, Escape closes. Lighthouse accessibility: 100.
+Fixed during QA: long names and labels overlapped at 360px; the footer rule ran wider than the column.
+Decisions: D9 ("also on github" is hidden while it has no rows), D10 (row descriptions are one line with an ellipsis on wide screens, the full text sits in a title tooltip, and it wraps on phones).
