@@ -1,0 +1,100 @@
+{
+  "projects": [
+    {
+      "slug": "corridor",
+      "title": "corridor",
+      "repo": "miracledoescode/corridor",
+      "stack": ["Go", "Python", "PostgreSQL", "pgvector", "Redis", "Docker"],
+      "copy": "Google Flights for prediction markets: captured 46,220 Polymarket and Kalshi markets and 111,589 price changes into Postgres, with 124 exact cross-venue matches, all human-reviewed.",
+      "label": "go",
+      "status_override": "paused",
+      "order": 1
+    },
+    {
+      "slug": "deck",
+      "title": "deck",
+      "repo": "dev-dami/deck",
+      "stack": ["Go"],
+      "copy": "One terminal app that runs several coding agents side by side in shared threads. Built with a friend; I build and maintain the terminal interface and the developer-facing side.",
+      "label": "go",
+      "status_override": null,
+      "order": 2
+    },
+    {
+      "slug": "loopz",
+      "title": "loopz",
+      "repo": "miracledoescode/loopz",
+      "stack": ["TypeScript", "React Native (Expo)", "Firebase", "Cloudflare Workers", "Gemini"],
+      "copy": "An AI focus coach: brain-dump everything, get back one ranked next action split into 3–5 tiny steps, with a timer so you can start in one tap.",
+      "label": "typescript",
+      "status_override": null,
+      "order": 3
+    },
+    {
+      "slug": "clavis",
+      "title": "clavis",
+      "repo": "miracledoescode/clavis",
+      "stack": ["Python", "FastAPI", "Next.js", "Supabase", "MetaApi"],
+      "copy": "A no-code workspace where retail traders design, backtest and deploy AI trading agents on MetaTrader 5. The agent only runs logic the trader wrote.",
+      "label": "python",
+      "status_override": null,
+      "order": 4
+    },
+    {
+      "slug": "fairvalue",
+      "title": "fairvalue",
+      "repo": "miracledoescode/fairvalue",
+      "stack": ["TypeScript", "Next.js", "Chrome extension", "Firebase", "Groq (Llama 3.1)"],
+      "copy": "A Chrome extension in Gmail that checks each client request against the original scope of work, prices the out-of-scope part and drafts a change order.",
+      "label": "typescript",
+      "status_override": null,
+      "order": 5
+    },
+    {
+      "slug": "chat",
+      "title": "chat",
+      "repo": "miracledoescode/chat",
+      "stack": ["JavaScript", "Node.js"],
+      "copy": "A minimal, zero-dependency chat UI on plain Node for testing OpenAI-compatible APIs: DeepSeek, OpenAI, Ollama or any compatible endpoint.",
+      "label": "javascript",
+      "status_override": null,
+      "order": 6
+    },
+    {
+      "slug": "e-barcs",
+      "title": "e-Barcs onboarding and KYC",
+      "repo": null,
+      "stack": [],
+      "copy": "Only software engineer at a microfinance bank with no in-house tech team: built a digital onboarding and KYC workflow to replace paper account opening, wrote internal tools and scripts, and advised on tech vendors.",
+      "label": "client work",
+      "status_override": "aug–sep 2026",
+      "order": 7
+    },
+    {
+      "slug": "latch",
+      "title": "latch",
+      "repo": null,
+      "stack": [],
+      "copy": "My personal bookkeeping agent, built for my own books first. The code is private for now.",
+      "label": "private",
+      "status_override": "in progress",
+      "order": 8
+    }
+  ],
+  "ignore": [
+    "miracledoescode/miracledoescode.github.io",
+    "miracledoescode/Miracledoescode",
+    "miracledoescode/portfolio-site",
+    "miracledoescode/portfolio-showcase",
+    "miracledoescode/workbench",
+    "miracledoescode/Streamlit-apps",
+    "miracledoescode/bank-app",
+    "miracledoescode/Bank.app",
+    "miracledoescode/openCV-project",
+    "miracledoescode/Data-analytics-project",
+    "miracledoescode/Data-based-projects",
+    "miracledoescode/habit_tracker",
+    "miracledoescode/oop-learn",
+    "e-barcsmfb/flow"
+  ]
+}
