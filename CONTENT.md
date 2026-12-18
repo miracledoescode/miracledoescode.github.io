@@ -65,6 +65,10 @@ Links: GitHub `miracledoescode` · LinkedIn `in/miraclesayscode` · X `@miracles
 - Label: in progress. Private repo.
 - Copy: My personal bookkeeping agent. I'm building it for my own books first, because it's a problem I actually have. The code is private for now.
 
+## Header clock
+
+Shows the current time in Lagos (WAT), as asked for in the v3 handoff. The daily rebuild also runs at 06:17 Lagos time.
+
 ## Contact
 - GitHub: https://github.com/miracledoescode
 - LinkedIn: https://www.linkedin.com/in/miraclesayscode

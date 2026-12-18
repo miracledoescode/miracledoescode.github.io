@@ -3,7 +3,8 @@
 export type Icon = 'chart' | 'terminal' | 'phone' | 'candles' | 'mail' | 'chat' | 'doc' | 'lock' | 'commit' | 'pr' | 'repo';
 interface Props { name: string; url: string | null; desc: string; label: string; icon: Icon; id?: string | undefined }
 const { name, url, desc, label, icon, id } = Astro.props;
-const external = !!url && /^https?:\/\//.test(url);
+const href = url && /^(https:\/\/|#)/.test(url) ? url : null; // defence in depth: no other schemes
+const external = !!href?.startsWith('https://');
 // [x, y, w, h, class] on a 7x7 grid
 const ICONS: Record<Icon, [number, number, number, number, string][]> = {
   chart: [[0, 0, 7, 7, 'a'], [1, 1, 5, 5, 'p'], [2, 2, 3, 1, 'k'], [2, 4, 2, 1, 'k']],
@@ -23,7 +24,7 @@ const ICONS: Record<Icon, [number, number, number, number, string][]> = {
   <svg class="ic px" viewBox="0 0 7 7" aria-hidden="true">
     {ICONS[icon].map(([x, y, w, h, c]) => <rect class={c} x={x} y={y} width={w} height={h} />)}
   </svg>
-  <span class="row-name">{url ? <a href={url}>{name}{external && <span aria-hidden="true"> ↗</span>}</a> : name}</span>
+  <span class="row-name">{href ? <a href={href}>{name}{external && <span aria-hidden="true"> ↗</span>}</a> : name}</span>
   <span class="row-desc" title={desc}>{desc}</span>
   <span class="row-label">{label}</span>
 </li>

@@ -54,7 +54,7 @@ export const api: Record<string, unknown> = {
     push('miracledoescode/miracledoescode.github.io', 'refs/heads/main', 'site1', '2026-11-30T18:41:44Z'),
     prEvent('Jothankato05/Pronexa', 3, 'merged', '2026-11-21T07:06:08Z'),
     prEvent('Jothankato05/Pronexa', 4, 'opened', '2026-11-21T04:14:47Z'),
-    prEvent('e-barcsmfb/other', 9, 'merged', '2026-11-01T00:00:00Z'),
+    prEvent('someorg/private-tool', 9, 'merged', '2026-11-01T00:00:00Z'),
     push('dev-dami/deck', 'refs/heads/main', 'deck1', '2026-10-23T21:44:08Z'),
     push('dev-dami/deck', 'refs/heads/main', 'deck2', '2026-10-22T21:44:08Z'),
     push('dev-dami/deck', 'refs/heads/main', 'deck3', '2026-10-21T21:44:08Z'),
@@ -67,18 +67,18 @@ export const api: Record<string, unknown> = {
   'repos/miracledoescode/corridor/commits/dirty1': commit('dirty1', `notes from ${BANNED_A} session`),
   'repos/Jothankato05/Pronexa': repo('Jothankato05/Pronexa'),
   'repos/Jothankato05/Pronexa/pulls/3': { title: 'Photo mode: trained dish classifier', html_url: 'https://github.com/Jothankato05/Pronexa/pull/3', merged_at: '2026-11-21T07:06:08Z' },
-  'repos/e-barcsmfb/other': repo('e-barcsmfb/other', { private: true }),
+  'repos/someorg/private-tool': repo('someorg/private-tool', { private: true }),
   'repos/dev-dami/deck/commits/deck1': commit('deck1', 'Check agent CLIs in parallel'),
   'repos/dev-dami/deck/commits/deck2': commit('deck2', 'chore: bump deps'),
   'repos/dev-dami/deck/commits/deck3': commit('deck3', 'Skip node_modules when discovering skills'),
 
-  // open source (search). e-barcsmfb/flow is private: GitHub 404s it without access and
-  // a personal token sees it, so both cases are covered.
+  // open source (search). With a personal token, search also returns PRs to private repos;
+  // privateorg/app answers 404 (no access) and someorg/secret answers private: true.
   [`search/issues?q=${encodeURIComponent('author:miracledoescode is:pr is:merged -user:miracledoescode')}&sort=updated&order=desc&per_page=50`]: {
     total_count: 5,
     items: [
       { title: 'Photo mode: trained dish classifier', repository_url: 'https://api.github.com/repos/Jothankato05/Pronexa', html_url: 'https://github.com/Jothankato05/Pronexa/pull/3', closed_at: '2026-11-21T07:06:08Z' },
-      { title: 'add PDF dossier', repository_url: 'https://api.github.com/repos/e-barcsmfb/flow', html_url: 'https://github.com/e-barcsmfb/flow/pull/4', closed_at: '2026-09-17T08:32:34Z' },
+      { title: 'private change', repository_url: 'https://api.github.com/repos/privateorg/app', html_url: 'https://github.com/privateorg/app/pull/4', closed_at: '2026-09-17T08:32:34Z' },
       { title: 'internal tweak', repository_url: 'https://api.github.com/repos/someorg/secret', html_url: 'https://github.com/someorg/secret/pull/1', closed_at: '2026-09-01T00:00:00Z' },
       { title: 'Cleanup obsolete gap computation code', repository_url: 'https://api.github.com/repos/IAmTomShaw/f1-race-replay', html_url: 'https://github.com/IAmTomShaw/f1-race-replay/pull/306', closed_at: '2026-06-28T19:33:36Z' },
       { title: `${BANNED_B} portal fix`, repository_url: 'https://api.github.com/repos/IzzyCoding17/Eazy-Code', html_url: 'https://github.com/IzzyCoding17/Eazy-Code/pull/2', closed_at: '2025-07-02T22:26:06Z' },

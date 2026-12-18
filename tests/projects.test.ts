@@ -9,7 +9,7 @@ describe('projects.json', () => {
     expect(pf.projects.map((p) => p.slug)).toEqual(['corridor', 'deck', 'loopz', 'clavis', 'fairvalue', 'chat', 'e-barcs', 'latch']);
     expect(pf.projects.find((p) => p.slug === 'latch')?.repo).toBeNull();
     expect(pf.projects.find((p) => p.slug === 'e-barcs')?.repo).toBeNull();
-    expect(pf.ignore).toContain('e-barcsmfb/flow');
+    expect(pf.ignore).toContain('miracledoescode/miracledoescode.github.io');
   });
   it('rejects a missing field, a bad repo and a duplicate slug', () => {
     const one = structuredClone(raw);

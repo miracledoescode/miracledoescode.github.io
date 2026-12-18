@@ -8,10 +8,10 @@ const { id, title, items, empty } = Astro.props;
 const first = items.slice(0, 4);
 const rest = items.slice(4);
 ---
-<section class="sec" id={id} aria-labelledby={`${id}-h`}>
+<section class="sec" id={id} aria-labelledby={`${id}-h`} tabindex="-1">
   <div class="sec-h"><h2 id={`${id}-h`}>{title}</h2></div>
   {items.length === 0 && empty && <p class="empty">{empty}</p>}
-  <ul>{first.map((r) => <Row {...r} />)}</ul>
+  {first.length > 0 && <ul>{first.map((r) => <Row {...r} />)}</ul>}
   {rest.length > 0 && (
     <details class="sec-more">
       <summary><span class="all">all {items.length} →</span><span class="less">fewer ↑</span></summary>

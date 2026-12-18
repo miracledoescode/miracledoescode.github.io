@@ -23,7 +23,7 @@ Once a day (06:17 Lagos time), and on every push to `main`, the **Deploy** Actio
 | open source | my merged pull requests to other people's repos |
 | also on github | new public repos of mine that have a description and aren't in `projects.json` |
 
-If GitHub is down or rate-limits the build, that section uses the last good copy in `src/data/github-snapshot.json`, so the build never breaks. The Action never commits anything. Private repos never show up, and any text containing a banned word is dropped.
+If GitHub is down or rate-limits the build, that section uses the last good copy in `src/data/github-snapshot.json`, so the build never breaks. The Action never commits anything. Private repos never show up, any API text containing a banned word is dropped, and a test scans the committed files for the same words.
 
 ## Add a project
 

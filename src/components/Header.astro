@@ -4,17 +4,19 @@ const nav = [['about', '#about'], ['work', '#work'], ['open source', '#open-sour
 ---
 <header class="hdr">
   <a class="hdr-home" href="#top" aria-label="Miracle Mathew, back to top">
-    <svg class="mark px" viewBox="0 0 12 10" aria-hidden="true">
-      <rect class="k" x="0" y="0" width="12" height="8" /><rect class="s" x="1" y="1" width="10" height="6" />
-      <rect class="a" x="2" y="2" width="1" height="1" /><rect class="st" x="3" y="3" width="1" height="1" /><rect class="a" x="2" y="4" width="1" height="1" />
-      <rect class="st" x="5" y="5" width="3" height="1" /><rect class="k" x="5" y="8" width="2" height="1" /><rect class="k" x="3" y="9" width="6" height="1" />
+    <svg class="mark px" viewBox="0 0 14 11" aria-hidden="true">
+      <!-- monitor with a chat bubble on screen (echoes the hero's agent chat) -->
+      <rect class="k" x="0" y="0" width="14" height="9" /><rect class="s" x="1" y="1" width="12" height="7" />
+      <rect class="a" x="3" y="2" width="7" height="3" /><rect class="a" x="4" y="5" width="1" height="1" />
+      <rect class="st" x="4" y="3" width="2" height="1" /><rect class="st" x="7" y="3" width="2" height="1" />
+      <rect class="k" x="6" y="9" width="2" height="1" /><rect class="k" x="4" y="10" width="6" height="1" />
     </svg>
   </a>
   <nav aria-label="sections">
     <ul class="nav">{nav.map(([label, href]) => <li><a href={href}>{label}</a></li>)}</ul>
   </nav>
   <div class="tools">
-    <span id="clock" data-js-only aria-label="local time in Lagos"></span>
+    <span data-js-only><span class="sr-only">time in Lagos: </span><span id="clock"></span></span>
     <button class="btn" type="button" id="theme-toggle" data-js-only>dark</button>
     <button class="btn" type="button" data-find data-js-only aria-haspopup="dialog">find <kbd>ctrl k</kbd></button>
   </div>
@@ -43,13 +45,25 @@ const nav = [['about', '#about'], ['work', '#work'], ['open source', '#open-sour
   });
 
   // Box the nav link for the section in view.
+  // The current section is the last one whose top has passed 30% of the viewport; at the very bottom it's contact.
   const links = [...document.querySelectorAll<HTMLAnchorElement>('.nav a')];
-  const targets = links.map((a) => document.querySelector(a.hash)).filter((el): el is Element => !!el);
-  const io = new IntersectionObserver((entries) => {
-    for (const e of entries) {
-      if (!e.isIntersecting) continue;
-      for (const a of links) a.toggleAttribute('aria-current', a.hash === `#${e.target.id}`);
+  let queued = false;
+  const update = () => {
+    queued = false;
+    const atBottom = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+    let current = '';
+    for (const a of links) {
+      const t = document.querySelector(a.hash);
+      if (t && t.getBoundingClientRect().top <= innerHeight * 0.3) current = a.hash;
     }
-  }, { rootMargin: '-40% 0px -55% 0px' });
-  targets.forEach((t) => io.observe(t));
+    // The short footer can never reach the 30% line, and a jump to a late section also ends at the
+    // bottom, so there the section you last jumped to wins, otherwise contact.
+    if (atBottom) current = links.some((a) => a.hash === location.hash) ? location.hash : '#contact';
+    for (const a of links) a.hash === current ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current');
+  };
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+  addEventListener('scroll', queue, { passive: true });
+  addEventListener('hashchange', queue);
+  addEventListener('wheel', () => { if (location.hash) { history.replaceState(null, '', location.pathname); queue(); } }, { passive: true }); // manual scrolling clears the jump
+  update();
 </script>

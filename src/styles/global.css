@@ -47,7 +47,7 @@ kbd { font: inherit; color: var(--muted); }
 /* header */
 .hdr { display: flex; align-items: center; gap: 0.5rem 1rem; flex-wrap: wrap; max-width: 64rem; margin: 0 auto; padding: 1rem var(--gutter); }
 .hdr-home { margin-right: auto; display: block; line-height: 0; }
-.mark { width: 36px; height: 30px; }
+.mark { width: 42px; height: 33px; }
 .nav { display: flex; flex-wrap: wrap; gap: 0.25rem; }
 .nav a { position: relative; display: inline-block; padding: 0.125rem 0.5rem; text-decoration: none; border: 1.5px solid transparent; }
 .nav a::after {
@@ -66,7 +66,7 @@ kbd { font: inherit; color: var(--muted); }
 .scene a:focus { outline: none; }
 .scene .hit { fill: transparent; }
 .scene a:hover .hit, .scene a:focus-visible .hit { stroke: var(--accent); stroke-width: 0.75; stroke-dasharray: 1.5 1; }
-.hero-line { max-width: 36rem; margin: 1.75rem auto 0; font-size: clamp(0.9375rem, 0.85rem + 0.4vw, 1.0625rem); min-height: 3.2em; }
+.hero-line { max-width: 36rem; margin: 1.75rem auto 0; font-size: clamp(0.9375rem, 0.85rem + 0.4vw, 1.0625rem); min-height: 4.8em; }
 .cursor { display: inline-block; width: 0.6em; height: 1.1em; margin-left: 2px; vertical-align: -0.15em; background: var(--accent); animation: blink 1s steps(1) infinite; }
 .down { display: block; width: max-content; margin: 1.25rem auto 0; padding: 0.5rem; line-height: 0; }
 .down svg { width: 20px; height: 23px; }
@@ -89,7 +89,8 @@ kbd { font: inherit; color: var(--muted); }
 
 .row { display: grid; grid-template-columns: 14px auto minmax(0, 1fr) auto; gap: 0.75rem; align-items: center; padding: 0.55rem 0; border-bottom: 1px solid var(--rule); }
 .row .ic { width: 14px; height: 14px; }
-.row:focus { outline: none; }
+.row:focus, .sec:focus { outline: none; }
+.row:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .row-name { font-weight: 700; white-space: nowrap; }
 .row-name a { text-decoration: none; }
 .row-name a:hover { text-decoration: underline; }
@@ -112,6 +113,7 @@ kbd { font: inherit; color: var(--muted); }
 .pal::backdrop { background: rgb(0 0 0 / 0.3); }
 .pal input { width: 100%; font: inherit; color: inherit; background: transparent; padding: 0.75rem; border: 0; border-bottom: 1px solid var(--rule); }
 .pal input:focus { outline: none; }
+.pal input:focus-visible { box-shadow: inset 0 -2px 0 var(--accent); }
 .pal ul { max-height: 50vh; overflow: auto; padding: 0.25rem 0; }
 .pal li a { display: flex; justify-content: space-between; gap: 1rem; padding: 0.4rem 0.75rem; text-decoration: none; }
 .pal li a span { color: var(--muted); font-size: 0.8125rem; }

@@ -74,7 +74,7 @@ describe('recently', () => {
     const all = JSON.stringify(rows);
     expect(isClean(all)).toBe(true); // no feature-branch push, no banned commit text
     expect(all).not.toContain('Merge pull request'); // merge commit skipped
-    expect(all).not.toContain('e-barcsmfb'); // private repo PR dropped
+    expect(all).not.toContain('private-tool'); // private repo PR dropped
     expect(all).not.toContain('miracledoescode.github.io'); // ignored repo
     expect(all).not.toContain('(#18)'); // squash commit deduped against its PR
     expect(all).not.toContain('Abandoned idea'); // closed without merging
@@ -144,7 +144,7 @@ describe('fallback', () => {
 describe('committed files', () => {
   it('contain neither banned word (copy rules 1 and 2)', () => {
     const files = import.meta.glob<string>(
-      ['../src/**/*', '../scripts/**/*', '../docs/**/*', '../*.md', '../.github/**/*', '../public/**/*.svg', '../tests/**/*', '../package.json'],
+      ['../src/**/*', '../scripts/**/*', '../docs/**/*', '../*.md', '../.github/**/*', '../public/**/*.svg', '../tests/**/*', '../package.json', '../.gitignore', '../astro.config.mjs'],
       { query: '?raw', import: 'default', eager: true },
     );
     expect(Object.keys(files).length).toBeGreaterThan(10);

@@ -41,11 +41,14 @@ const { items } = Astro.props;
     const go = (li: HTMLLIElement | undefined) => {
       const href = li?.querySelector('a')?.getAttribute('href');
       if (!href) return;
+      dlg.dataset['jumped'] = '1';
       dlg.close();
-      location.hash = href;
-      document.querySelector<HTMLElement>(href)?.focus({ preventScroll: true });
+      const target = document.querySelector<HTMLElement>(href);
+      history.replaceState(null, '', href); // works even when the hash is already this one
+      target?.scrollIntoView({ block: 'start' });
+      target?.focus({ preventScroll: true });
     };
-    dlg.addEventListener('close', () => { if (!location.hash) opener?.focus(); });
+    dlg.addEventListener('close', () => { if (!dlg.dataset['jumped']) opener?.focus(); delete dlg.dataset['jumped']; });
     document.querySelectorAll('[data-find]').forEach((b) => b.addEventListener('click', open));
     addEventListener('keydown', (e) => {
       const typing = e.target instanceof HTMLElement && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName);
